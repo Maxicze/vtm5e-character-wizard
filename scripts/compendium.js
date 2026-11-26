@@ -1,0 +1,139 @@
+/**
+ * Optional link to a Vampire 5e item compendium.
+ * The wizard works without it. When a known compendium module is active, the wizard copies
+ * full items (clan, Predator Type, Discipline powers, Merits/Backgrounds/Flaws) from it,
+ * so the sheet gets the long descriptions instead of short placeholders.
+ */
+import { MODULE_ID } from "./data.js";
+
+/** Known compendium modules, in order of preference (first = Polish). */
+export const COMPENDIUM_MODULES = ["wampir-5e-kompendium-pl", "vampire-the-masquerade-5e-compendium"];
+
+/** Item ids shared by the Polish compendium and the English one it was translated from. */
+const CLAN_IDS = {
+  brujah: "XaH51H131W2MaRmq", gangrel: "GRtfOStIqTsQAir0", malkavian: "HhEPHpYzkx4DXmAf",
+  nosferatu: "60LjioYLgLu4FWtX", toreador: "NclWBsYyU2A3xYwp", tremere: "bItMYfp1uhB18apM",
+  ventrue: "FQ6MTVWqLpRFQq9U", caitiff: "jX7xP5LmQB47uRii", thinblood: "jOuYihytvLfirAMH"
+};
+const PREDATOR_IDS = {
+  alleycat: "LMuKaffhHN1iI2AU", bagger: "TMdpcf5EJV13bDG4", bloodleech: "BCVKeoYAt59ZkFWV",
+  cleaver: "4IqaYfUhm75WTOur", consensualist: "WRykPxFBJIHET2ij", farmer: "VdOPCYrSqRjxHHNr",
+  osiris: "IET1GfclEDpIhIkb", sandman: "Kihkcn3qaxJlE3tT", scenequeen: "U3aFkYaQ5jIXmLIX",
+  siren: "Bagl9LOhtzPV3a2v"
+};
+/** English clan names, used to find clans that have no fixed id (e.g. from other packs). */
+const CLAN_NAMES_EN = {
+  banuhaqim: "Banu Haqim", brujah: "Brujah", gangrel: "Gangrel", hecata: "Hecata", lasombra: "Lasombra",
+  malkavian: "Malkavian", ministry: "Ministry", nosferatu: "Nosferatu", ravnos: "Ravnos", salubri: "Salubri",
+  toreador: "Toreador", tremere: "Tremere", tzimisce: "Tzimisce", ventrue: "Ventrue", caitiff: "Caitiff",
+  thinblood: "Thin-Blood"
+};
+
+const INDEX_FIELDS = ["system.description", "system.bane", "system.discipline", "system.level", "system.featuretype", "system.points"];
+const norm = (s) => (s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+
+class CompendiumSource {
+  #loading = null;
+  /** @type {{module: object, entries: object[]} | null} */
+  data = null;
+
+  get enabled() {
+    return game.settings.get(MODULE_ID, "useCompendium");
+  }
+
+  /** The active compendium module, or null. Prefers the one matching the client language. */
+  get module() {
+    if (!this.enabled) return null;
+    const active = COMPENDIUM_MODULES.map((id) => game.modules.get(id)).filter((m) => m?.active);
+    if (game.i18n.lang !== "pl") active.sort((a, b) => (a.id === COMPENDIUM_MODULES[0]) - (b.id === COMPENDIUM_MODULES[0]));
+    return active[0] ?? null;
+  }
+
+  /** Loads the pack indexes once. Resolves to null when no compendium is available. */
+  load() {
+    const mod = this.module;
+    if (!mod) { this.data = null; return Promise.resolve(null); }
+    if (this.data?.module === mod) return Promise.resolve(this.data);
+    this.#loading ??= (async () => {
+      const entries = [];
+      const packs = game.packs.filter((p) => p.documentName === "Item" && p.metadata.packageName === mod.id);
+      for (const pack of packs) {
+        try {
+          const index = await pack.getIndex({ fields: INDEX_FIELDS });
+          for (const e of index) entries.push({ ...e, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}` });
+        } catch (err) {
+          console.warn(`${MODULE_ID} | could not read compendium ${pack.collection}`, err);
+        }
+      }
+      this.data = entries.length ? { module: mod, entries } : null;
+      this.#loading = null;
+      return this.data;
+    })();
+    return this.#loading;
+  }
+
+  get ready() {
+    return !!this.data;
+  }
+
+  get title() {
+    return this.data?.module.title ?? "";
+  }
+
+  #byType(type) {
+    return this.data?.entries.filter((e) => e.type === type) ?? [];
+  }
+
+  clan(key) {
+    const list = this.#byType("clan");
+    const byId = list.find((e) => e._id === CLAN_IDS[key]);
+    if (byId) return byId;
+    const names = [norm(CLAN_NAMES_EN[key]), norm(game.i18n.localize(`VTMWIZ.Clan.${key}`))].filter(Boolean);
+    return list.find((e) => names.some((n) => norm(e.name).includes(n))) ?? null;
+  }
+
+  predator(key) {
+    return this.#byType("predatorType").find((e) => e._id === PREDATOR_IDS[key]) ?? null;
+  }
+
+  /** Discipline powers (and rituals / formulas) sorted by level, then name. */
+  powers(discipline, maxLevel = 5) {
+    return this.#byType("power")
+      .filter((e) => e.system?.discipline === discipline && Number(e.system?.level) >= 1 && Number(e.system?.level) <= maxLevel)
+      .sort((a, b) => (a.system.level - b.system.level) || a.name.localeCompare(b.name, game.i18n.lang));
+  }
+
+  /** Merits, Backgrounds and Flaws. */
+  features() {
+    return this.#byType("feature")
+      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype))
+      .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+  }
+
+  /** Find an advantage by the name the player typed (dots, case and Polish accents are ignored). */
+  featureByName(name) {
+    const key = norm(name);
+    if (!key) return null;
+    const list = this.features();
+    return list.find((e) => e.name === name) ?? list.find((e) => norm(e.name) === key) ?? null;
+  }
+
+  byUuid(uuid) {
+    return this.data?.entries.find((e) => e.uuid === uuid) ?? null;
+  }
+
+  /** Item data ready for actor.createEmbeddedDocuments, linked back to the compendium. */
+  async itemData(uuid, changes = {}) {
+    const doc = await fromUuid(uuid);
+    if (!doc) return null;
+    const data = game.items.fromCompendium(doc, { clearFolder: true, keepId: false });
+    return foundry.utils.mergeObject(data, changes, { inplace: false });
+  }
+}
+
+export const compendium = new CompendiumSource();
+
+/** Is this compendium advantage a Flaw? Some packs file Flaws under "background" with a "Flaw:"/"Wada:" name. */
+export function isFlawEntry(entry) {
+  return entry.system?.featuretype === "flaw" || /^(wada|flaw)\b/i.test(entry.name.trim());
+}

@@ -11,6 +11,10 @@
       "always": {
         "Name": "Zawsze pokazuj przycisk kreatora",
         "Hint": "Pokazuj przycisk kreatora na każdej Twojej karcie wampira, nie tylko na pustych."
+      },
+      "compendium": {
+        "Name": "Używaj kompendium przedmiotów",
+        "Hint": "Gdy w świecie jest włączony moduł kompendium do Wampira 5e (Wampir 5e – Kompendium (PL) lub angielskie kompendium V5), kreator kopiuje z niego klan, Typ Drapieżnictwa, moce Dyscyplin oraz Zalety, Zaplecze i Wady z pełnymi opisami. Bez kompendium kreator działa jak dotąd."
       }
     },
     "UI": {
@@ -39,27 +43,39 @@
       "BloodPotency": "Moc Krwi",
       "Health": "Zdrowie",
       "Willpower": "Siła Woli",
-      "ThinBloodPredator": "Wampiry Słabej Krwi nie dostają kropki Dyscypliny z Drapieżnika. Zapytaj Narratora, czy pozwala na coś w zamian.",
+      "ThinBloodPredator": "Wampiry Słabej Krwi nie dostają kropki Dyscypliny z Typu Drapieżnictwa. Zapytaj Narratora, czy pozwala na coś w zamian.",
       "AdvantageDots": "Zalety i Zaplecze",
       "FlawDots": "Wady",
       "ThinBloodAdvantages": "Wampiry Słabej Krwi biorą też 1–3 Zalety Słabej Krwi i tyle samo Wad Słabej Krwi. Dodaj je jako osobne wiersze i zaznacz „Drapieżnik/dodatkowe”, by nie liczyły się do puli 7 / 2.",
       "AddAdvantage": "Dodaj Zaletę, Zaplecze lub Wadę",
       "FromPredator": "Drapieżnik/dodatkowe",
-      "FromPredatorHint": "Zaznacz przy przewagach z Drapieżnika (lub dodatkach Słabej Krwi). Nie liczą się do Twoich 7 / 2 kropek.",
+      "FromPredatorHint": "Zaznacz przy przewagach z Typu Drapieżnictwa (lub dodatkach Słabej Krwi). Nie liczą się do Twoich 7 / 2 kropek.",
       "Remove": "Usuń",
       "AddTouchstone": "Dodaj Probierz",
       "SummaryHasErrors": "Niektóre kroki nie są jeszcze zgodne z zasadami tworzenia postaci:",
-      "FinishWarning": "Kliknięcie „Utwórz postać” zapisze te wartości na karcie, zastępując obecne Atrybuty, Umiejętności, Dyscypliny, klan i Drapieżnika. Pominięte kroki nie zmienią niczego na karcie.",
+      "FinishWarning": "Kliknięcie „Utwórz postać” zapisze te wartości na karcie, zastępując obecne Atrybuty, Umiejętności, Dyscypliny, klan i Typ Drapieżnictwa. Pominięte kroki nie zmienią niczego na karcie.",
       "ContinuingWithErrors": "Przechodzę dalej, choć ten krok nie jest zgodny ze standardowymi zasadami.",
       "ConfirmApply": "Zapisać wszystkie wybory na karcie <strong>{name}</strong>? Istniejące wartości zostaną nadpisane.",
       "Done": "Postać {name} została utworzona. Witaj w nocy.",
-      "ApplyFailed": "Nie udało się zapisać karty postaci: {error}"
+      "ApplyFailed": "Nie udało się zapisać karty postaci: {error}",
+      "CustomPredatorNote": "Własny Typ Drapieżnictwa uzgodnij z Narratorem. Kreator zastosuje tylko to, co tu wpiszesz; jego Zalety i Wady dodasz w kolejnych krokach.",
+      "CompendiumFound": "Wykryto kompendium: <strong>{title}</strong>. Klan, Typ Drapieżnictwa, moce Dyscyplin oraz Zalety, Zaplecze i Wady zostaną skopiowane z niego razem z pełnymi opisami.",
+      "CompendiumMissing": "Nie wykryto kompendium przedmiotów. Kreator działa normalnie, a moce Dyscyplin wybierzesz potem na karcie.",
+      "FullDescription": "Pełny opis z kompendium",
+      "PowersNoCompendium": "Kompendium przedmiotów nie jest włączone, więc moce Dyscyplin wybierzesz potem na karcie (zakładka Dyscypliny). Włącz w świecie moduł <strong>Wampir 5e – Kompendium (PL)</strong>, aby wybrać je tutaj.",
+      "PowersNoDisciplines": "Nie masz jeszcze kropek Dyscyplin. Wróć do kroku Dyscypliny.",
+      "PowersNone": "{disc}: w kompendium nie ma mocy tej Dyscypliny. Wybierzesz je potem na karcie.",
+      "PowerSlot": "Moc {n}",
+      "Ritual": "Darmowy rytuał",
+      "RitualLabel": "Rytuał poziomu 1",
+      "AmalgamNote": "Moce łączone (wymagające kropek w drugiej Dyscyplinie) nie są tu sprawdzane; kieruj się wymaganiem z ich opisu.",
+      "AdvCompendiumHint": "Zacznij wpisywać nazwę, aby wybrać Zaletę, Zaplecze lub Wadę z kompendium. Pasująca nazwa ustawi typ i kropki oraz skopiuje pełny opis. Inne nazwy zostaną dodane jako zwykłe wpisy."
     },
     "Step": {
       "intro": {
         "Title": "Witaj",
         "Help": "Ten kreator prowadzi przez podstawowe kroki tworzenia postaci z podręcznika głównego Wampir: Maskarada, 5. edycja. Miej pod ręką podręcznik i Narratora: kreator streszcza zasady, ale ich nie zastępuje.",
-        "Body": "<p>Po kolei wybierzesz: koncept, klan i wiek wampira, Atrybuty, Umiejętności i specjalizacje, Dyscypliny, Drapieżnika, Zalety, Zaplecze i Wady, a na koniec Przekonania i Probierze. Na końcu zobaczysz podsumowanie, a kreator sam wypełni kartę. Do każdego kroku możesz wrócić przed zakończeniem.</p><p>Chcesz tylko mechanikę? Kroki fabularne (koncept, Zalety i Wady, Przekonania i Probierze) mają przycisk <strong>Pomiń</strong>: uzupełnisz je później na karcie.</p>"
+        "Body": "<p>Po kolei wybierzesz: koncept, klan i wiek wampira, Atrybuty, Umiejętności i specjalizacje, Dyscypliny, Typ Drapieżnictwa, Zalety, Zaplecze i Wady, a na koniec Przekonania i Probierze. Na końcu zobaczysz podsumowanie, a kreator sam wypełni kartę. Do każdego kroku możesz wrócić przed zakończeniem.</p><p>Chcesz tylko mechanikę? Kroki fabularne (koncept, Zalety i Wady, Przekonania i Probierze) mają przycisk <strong>Pomiń</strong>: uzupełnisz je później na karcie.</p>"
       },
       "concept": {
         "Title": "Koncept",
@@ -83,15 +99,19 @@
       },
       "disciplines": {
         "Title": "Dyscypliny",
-        "Help": "Wybierz dwie Dyscypliny klanowe: jedna dostaje <strong>2 kropki</strong>, druga <strong>1 kropkę</strong>. Moce dla każdej kropki wybierzesz potem na karcie (zakładka Dyscypliny)."
+        "Help": "Wybierz dwie Dyscypliny klanowe: jedna dostaje <strong>2 kropki</strong>, druga <strong>1 kropkę</strong>. Moc dla każdej kropki wybierzesz w kroku Moce, po wyborze Typu Drapieżnictwa."
+      },
+      "powers": {
+        "Title": "Moce",
+        "Help": "<p>Każda kropka Dyscypliny daje jedną moc. Pierwsza moc musi być poziomu 1, druga najwyżej poziomu 2 i tak dalej. Magia Krwi daje też jeden rytuał poziomu 1, a Alchemia Słabej Krwi jedną formułę.</p><p>Jeszcze nie wiesz? Pomiń ten krok i wybierz moce później na karcie.</p>"
       },
       "predator": {
-        "Title": "Drapieżnik",
-        "Help": "Drapieżnik to sposób, w jaki zwykle się żywisz. Daje kropkę Dyscypliny, specjalizację oraz kilka Zalet, Zaplecza i Wad, a może też zmienić Człowieczeństwo lub Moc Krwi. Poniżej są typy z podręcznika głównego; typy z dodatków można później dopisać ręcznie."
+        "Title": "Typ Drapieżnictwa",
+        "Help": "Typ Drapieżnictwa to sposób, w jaki zwykle się żywisz. Daje kropkę Dyscypliny, specjalizację oraz kilka Zalet, Zaplecza i Wad, a może też zmienić Człowieczeństwo lub Moc Krwi. Poniżej są typy z podręcznika głównego; typ z innego podręcznika (albo własny) dodasz, wybierając <strong>Inny</strong> i wpisując jego zasady."
       },
       "advantages": {
         "Title": "Zalety i Wady",
-        "Help": "<p>Wydaj <strong>7 kropek</strong> na Zalety i Zaplecze oraz weź <strong>2 kropki</strong> Wad. Przykłady Zaplecza: Sojusznicy, Kontakty, Schronienie, Stado, Zasoby, Słudzy, Status; Zalet: Języki, Wygląd, Żelazny żołądek.</p><p>Dodaj też dodatki z Drapieżnika, zaznaczając „Drapieżnik/dodatkowe”, aby nie zużywały Twoich 7 / 2 kropek.</p><p>Jeszcze nie wiesz? Pomiń ten krok i dodaj je później na karcie.</p>"
+        "Help": "<p>Wydaj <strong>7 kropek</strong> na Zalety i Zaplecze oraz weź <strong>2 kropki</strong> Wad. Przykłady Zaplecza: Sprzymierzeńcy, Kontakty, Schronienie, Stado, Zasoby, Słudzy, Status; Zalet: Języki obce, Wygląd, Żelazna gardziel.</p><p>Dodaj też dodatki z Typu Drapieżnictwa, zaznaczając „Drapieżnik/dodatkowe”, aby nie zużywały Twoich 7 / 2 kropek.</p><p>Jeszcze nie wiesz? Pomiń ten krok i dodaj je później na karcie.</p>"
       },
       "touchstones": {
         "Title": "Przekonania i Probierze",
@@ -122,9 +142,14 @@
       "specialtyHint": "np. Spokrewnieni, Noże, Kluby nocne",
       "discPrimary": "Dyscyplina na 2 kropki",
       "discSecondary": "Dyscyplina na 1 kropkę",
-      "predator": "Drapieżnik",
+      "predator": "Typ Drapieżnictwa",
+      "customPredatorName": "Nazwa Typu Drapieżnictwa",
+      "customPredatorNameHint": "np. nazwa z nowszego podręcznika albo Wasza własna",
+      "customPredatorNotes": "Jego Zalety i Wady (dla przypomnienia)",
+      "customPredatorNotesHint": "np. Stado ●●, Mroczny sekret ● (Wada)",
       "predatorDisc": "Zyskujesz 1 kropkę w",
       "predatorSpec": "Zyskujesz specjalizację w",
+      "advNameCompendium": "Nazwa (wpisz, aby szukać w kompendium)",
       "advName": "Nazwa Zalety / Zaplecza / Wady",
       "conviction": "Przekonanie",
       "touchstone": "Probierz (imię, kim jest)"
@@ -151,7 +176,7 @@
     },
     "Clan": {
       "banuhaqim": "Banu Haqim", "brujah": "Brujah", "gangrel": "Gangrel", "hecata": "Hecata",
-      "lasombra": "Lasombra", "malkavian": "Malkavian", "ministry": "Ministerstwo", "nosferatu": "Nosferatu",
+      "lasombra": "Lasombra", "malkavian": "Malkavian", "ministry": "Ministerium", "nosferatu": "Nosferatu",
       "ravnos": "Ravnos", "salubri": "Salubri", "toreador": "Toreador", "tremere": "Tremere",
       "tzimisce": "Tzimisce", "ventrue": "Ventrue", "caitiff": "Caitiff", "thinblood": "Słaba Krew"
     },
@@ -214,27 +239,28 @@
       "science": "np. Chemia, Biologia, Fizyka"
     },
     "Predator": {
-      "alleycat": { "Name": "Uliczny kot (Alleycat)", "Desc": "Bierzesz krew siłą: napadasz, grozisz lub obezwładniasz ofiary.", "Notes": "Kontakty (przestępcze) ●●●." },
-      "bagger": { "Name": "Woreczkowiec (Bagger)", "Desc": "Żywisz się krwią z woreczków: ze szpitali, banków krwi lub czarnego rynku. Nie dla Ventrue.", "Notes": "Żelazny żołądek ●●● (Zaleta), Wróg ●● (Wada). Magia Krwi tylko dla Tremere i Banu Haqim." },
-      "bloodleech": { "Name": "Pijawka (Blood Leech)", "Desc": "Żywisz się innymi wampirami — to zbrodnia wśród Spokrewnionych.", "Notes": "Mroczny sekret: Diabolista ●● albo Wyrzutek ●● (Wada), Wykluczenie ofiar: śmiertelnicy ●● (Wada). Człowieczeństwo −1, Moc Krwi +1." },
-      "cleaver": { "Name": "Rozłupywacz (Cleaver)", "Desc": "Potajemnie żywisz się własną śmiertelną rodziną lub przyjaciółmi.", "Notes": "Stado ●● (Zaplecze), Mroczny sekret: Rozłupywacz ● (Wada)." },
-      "consensualist": { "Name": "Za zgodą (Consensualist)", "Desc": "Pijesz tylko za zgodą ofiary, zwykle pod jakimś pretekstem.", "Notes": "Mroczny sekret: łamanie Maskarady ● (Wada), Wykluczenie ofiar: bez zgody ● (Wada). Człowieczeństwo +1." },
-      "farmer": { "Name": "Farmer", "Desc": "Żywisz się wyłącznie zwierzętami. Nie dla Ventrue ani wampirów z Mocą Krwi 3+.", "Notes": "Weganin ●● (Wada żywieniowa). Człowieczeństwo +1." },
-      "osiris": { "Name": "Ozyrys (Osiris)", "Desc": "Jesteś celebrytą lub przywódcą kultu i żywisz się fanami lub wyznawcami.", "Notes": "Trzy kropki podzielone między Sławę i Stado; dwie kropki Wad podzielone między Wrogów i Wady mityczne. Magia Krwi tylko dla Tremere i Banu Haqim." },
-      "sandman": { "Name": "Piaskowy dziadek (Sandman)", "Desc": "Żywisz się śpiącymi ludźmi.", "Notes": "Zasoby ● (Zaplecze)." },
-      "scenequeen": { "Name": "Królowa sceny (Scene Queen)", "Desc": "Żywisz się w subkulturze lub środowisku, w którym masz pozycję.", "Notes": "Sława ●, Kontakty ● (Zaplecze); Nielubiany ● albo Wykluczenie ofiar (spoza Twojej sceny) ● (Wada)." },
-      "siren": { "Name": "Syrena (Siren)", "Desc": "Żywisz się, uwodząc ofiary.", "Notes": "Wygląd: Piękny ●● (Zaleta), Wróg ● (Wada: odrzucony kochanek)." }
+      "alleycat": { "Name": "Kocur", "Desc": "Bierzesz krew siłą: napadasz, grozisz lub obezwładniasz ofiary.", "Notes": "Kontakty wśród przestępców ●●● (Zaplecze). Człowieczeństwo −1." },
+      "bagger": { "Name": "Torbacz", "Desc": "Żywisz się krwią z woreczków: ze szpitali, banków krwi lub czarnego rynku. Nie dla Ventrue.", "Notes": "Żerowanie: Żelazna gardziel ●●● (Zaleta), Wróg ●● (Wada). Magia Krwi tylko dla Tremere i Banu Haqim." },
+      "bloodleech": { "Name": "Modliszka", "Desc": "Żywisz się innymi wampirami — to zbrodnia wśród Spokrewnionych.", "Notes": "Mroczny Sekret: Diabolizm ●● albo Izolacja ●● (Wada), Wybiórcze żerowanie: wykluczenie śmiertelników ●● (Wada). Człowieczeństwo −1, Moc Krwi +1." },
+      "cleaver": { "Name": "Kanibal", "Desc": "Potajemnie żywisz się własną śmiertelną rodziną lub przyjaciółmi.", "Notes": "Stado ●● (Zaplecze), Mroczny sekret: Kanibal ● (Wada)." },
+      "consensualist": { "Name": "Konsensualista", "Desc": "Pijesz tylko za zgodą ofiary, zwykle pod jakimś pretekstem.", "Notes": "Mroczny sekret: Złamanie Maskarady ● (Wada), Wybiórcze żerowanie: wykluczenie typu ofiary ● (Wada). Człowieczeństwo +1." },
+      "farmer": { "Name": "Farmer", "Desc": "Żywisz się wyłącznie zwierzętami. Nie dla Ventrue ani wampirów z Mocą Krwi 3+.", "Notes": "Wada Żerowania: Farmer ●●. Człowieczeństwo +1." },
+      "osiris": { "Name": "Ozyrys", "Desc": "Jesteś celebrytą lub przywódcą kultu i żywisz się fanami lub wyznawcami.", "Notes": "Rozdziel 3 kropki między Sławę i Stado (Zaplecze); 2 kropki Wad między Wrogów i Wady Mityczne. Magia Krwi tylko dla Tremere i Banu Haqim." },
+      "sandman": { "Name": "Piaskun", "Desc": "Żywisz się śpiącymi ludźmi.", "Notes": "Zasoby ● (Zaplecze)." },
+      "scenequeen": { "Name": "Gwiazda Sceny", "Desc": "Żywisz się w subkulturze lub środowisku, w którym masz pozycję.", "Notes": "Sława ●, Kontakty ● (Zaplecze); Wada Wpływów: Niechęć ● albo Wybiórcze żerowanie (inne subkultury) ● (Wada)." },
+      "siren": { "Name": "Syrena", "Desc": "Żywisz się, uwodząc ofiary.", "Notes": "Piękny wygląd ●● (Zaleta), Wróg ● (Wada: odtrącony lub zazdrosny partner)." },
+      "custom": { "Name": "Inny (wpisz własny)", "Desc": "Typ Drapieżnictwa z innego podręcznika albo wymyślony przy Waszym stole. Przepisz poniżej jego zasady: Dyscyplinę, którą wzmacnia, specjalizację oraz zmianę Człowieczeństwa lub Mocy Krwi. Jego Zalety i Wady dodaj w kroku Zalety i Wady, zaznaczając „Drapieżnik/dodatkowe”.", "Notes": "" }
     },
     "Spec": {
-      "Stickups": "Napady", "Grappling": "Chwyty",
-      "Lockpicking": "Otwieranie zamków", "BlackMarket": "Czarny rynek",
-      "Kindred": "Spokrewnieni", "AgainstKindred": "Przeciw Spokrewnionym",
-      "Gaslighting": "Gaslighting", "Coverups": "Zacieranie śladów",
-      "Phlebotomy": "Flebotomia", "Vessels": "Naczynia",
+      "Stickups": "Napad", "Grappling": "Zapasy",
+      "Lockpicking": "Otwieranie Zamków", "BlackMarket": "Czarny Rynek",
+      "Kindred": "Spokrewnieni", "AgainstKindred": "przeciwko Spokrewnionym",
+      "Gaslighting": "Przemoc emocjonalna", "Coverups": "Tuszowanie prawdy",
+      "Phlebotomy": "Flebotomia", "Vessels": "Ofiary",
       "SpecificAnimal": "(konkretne zwierzę)", "Hunting": "Polowanie",
-      "SpecificTradition": "(konkretna tradycja)", "SpecificEntertainment": "(konkretna rozrywka)",
-      "Anesthetics": "Środki znieczulające", "BreakIn": "Włamania",
-      "SpecificScene": "(Twoja scena)", "Seduction": "Uwodzenie"
+      "SpecificTradition": "(konkretna tradycja)", "SpecificEntertainment": "(konkretny rodzaj)",
+      "Anesthetics": "Znieczulenie", "BreakIn": "Włamanie",
+      "SpecificScene": "(konkretna scena)", "Seduction": "Uwodzenie"
     },
     "AdvType": { "background": "Zaplecze", "merit": "Zaleta", "flaw": "Wada" },
     "Err": {
@@ -246,12 +272,18 @@
       "specNoDots": "Darmowa specjalizacja musi być w Umiejętności, w której masz kropki.",
       "disciplines": "Wybierz obie Dyscypliny klanowe.",
       "disciplinesSame": "Wybierz dwie różne Dyscypliny.",
-      "predator": "Wybierz Drapieżnika.",
-      "predatorDisc": "Wybierz Dyscyplinę, którą wzmacnia Drapieżnik.",
-      "predatorSpec": "Nazwij specjalizację z Drapieżnika.",
+      "predator": "Wybierz Typ Drapieżnictwa.",
+      "customPredatorName": "Wpisz nazwę Typu Drapieżnictwa.",
+      "customPredatorSkill": "Wybierz Umiejętność dla specjalizacji z Typu Drapieżnictwa.",
+      "predatorDisc": "Wybierz Dyscyplinę, którą wzmacnia Typ Drapieżnictwa.",
+      "predatorSpec": "Nazwij specjalizację z Typu Drapieżnictwa.",
       "advName": "Każda Zaleta, Zaplecze i Wada potrzebuje nazwy.",
       "advDots": "Wydaj dokładnie {n} kropek na Zalety i Zaplecze (teraz {have}).",
-      "flawDots": "Weź dokładnie {n} kropki Wad (teraz {have})."
+      "flawDots": "Weź dokładnie {n} kropki Wad (teraz {have}).",
+      "powers": "{disc}: wybierz moc dla każdej kropki.",
+      "powerDup": "{disc}: każdą moc można wziąć tylko raz.",
+      "powerLevel": "{disc}: pierwsza moc musi być poziomu 1, druga najwyżej poziomu 2 i tak dalej.",
+      "ritual": "Wybierz darmowy rytuał poziomu 1."
     }
   }
 }

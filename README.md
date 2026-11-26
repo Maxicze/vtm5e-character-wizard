@@ -14,10 +14,11 @@ Languages: English, Polski (it follows the Foundry client language).
 4. Skills: Jack of all trades, Balanced or Specialist
 5. Specialties: one for each of Academics, Craft, Performance and Science that has dots, plus one free
 6. Disciplines: two clan Disciplines at 2 and 1 dots. Caitiff pick any. Thin-bloods get Alchemy 1.
-7. Predator Type: the 10 core-book types. Adds a Discipline dot and a specialty, and applies the Humanity and Blood Potency changes.
-8. Advantages: 7 dots of Merits and Backgrounds, 2 dots of Flaws. Predator extras don't count toward these.
-9. Convictions & Touchstones
-10. Summary, then write to the sheet
+7. Predator Type: the 10 core-book types, or **Other** to enter one from another book (or your own): its name, Discipline, specialty and Humanity / Blood Potency change. Adds a Discipline dot and a specialty, and applies the Humanity and Blood Potency changes.
+8. Powers: one power per Discipline dot, plus a level 1 ritual with Blood Sorcery. Needs an item compendium (see below); otherwise powers are picked on the sheet.
+9. Advantages: 7 dots of Merits and Backgrounds, 2 dots of Flaws. Predator extras don't count toward these.
+10. Convictions & Touchstones
+11. Summary, then write to the sheet
 
 What gets written to the actor:
 - Attributes and Skills
@@ -30,7 +31,21 @@ What gets written to the actor:
 - A `clan` item and a `predatorType` item
 - `feature` items for Merits, Backgrounds and Flaws
 
-Discipline **powers** are still picked on the sheet afterwards.
+## Item compendium (optional)
+
+The wizard works on its own. If a Vampire 5e item compendium module is also active in the world, the wizard uses it:
+
+- **Wampir 5e – Kompendium (PL)** (`wampir-5e-kompendium-pl`), preferred for Polish clients
+- the English **Vampire the Masquerade 5e Compendium** (`vampire-the-masquerade-5e-compendium`)
+
+With a compendium active:
+- the clan and Predator Type steps show the full text from the compendium;
+- the Powers step lets you pick Discipline powers, rituals and alchemy formulas, with their descriptions;
+- the Advantages step suggests compendium Merits, Backgrounds and Flaws as you type, and fills in their type and dots;
+- on finish, the clan, Predator Type, powers and matching Advantages are copied from the compendium with their full descriptions, linked back to it.
+
+Anything the compendium doesn't have (for example clans or Disciplines it doesn't cover) falls back to the plain entries.
+To ignore an installed compendium, turn off **Use item compendium** in the module settings.
 
 ## Install
 
@@ -58,6 +73,7 @@ Then enable the module in your world.
 
 - **Strict rules check** (world): blocks moving to the next step until that step follows the rules. Turn it off for house rules.
 - **Always show wizard button** (client): shows the button on non-empty sheets too.
+- **Use item compendium** (world): use an active item compendium as described above. On by default.
 
 ## Macro
 

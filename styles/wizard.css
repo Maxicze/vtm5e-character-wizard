@@ -115,3 +115,15 @@
 .vtmwiz-check { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; font-size: 0.85em; white-space: nowrap; }
 .vtmwiz-footer-right { display: flex; gap: 0.5rem; }
 .vtmwiz-later { opacity: 0.6; }
+
+/* ---------- Full descriptions copied from an item compendium ---------- */
+.vtmwiz-desc {
+  margin: 0.25rem 0 0.5rem;
+  border: 1px solid rgba(139, 0, 0, 0.4);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+}
+.vtmwiz-desc summary { cursor: pointer; font-weight: bold; }
+.vtmwiz-desc-text { max-height: 18rem; overflow-y: auto; padding-top: 0.25rem; }
+.vtmwiz-desc-text h4, .vtmwiz-desc-text h5 { margin: 0.5rem 0 0.25rem; }
+.vtmwiz-compendium { border-left: 3px solid #2e7d32; }

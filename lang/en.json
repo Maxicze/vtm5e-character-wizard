@@ -11,6 +11,10 @@
       "always": {
         "Name": "Always show wizard button",
         "Hint": "Show the wizard button on every vampire sheet you own, not only on empty ones."
+      },
+      "compendium": {
+        "Name": "Use item compendium",
+        "Hint": "When a Vampire 5e item compendium module is active (Wampir 5e – Kompendium (PL) or the English V5 compendium), the wizard copies the clan, Predator Type, Discipline powers and Advantages from it, with their full descriptions. Without one, the wizard works as before."
       }
     },
     "UI": {
@@ -53,7 +57,19 @@
       "ContinuingWithErrors": "Moving on, even though this step doesn't follow the standard rules.",
       "ConfirmApply": "Write all choices to <strong>{name}</strong>? Existing values on the sheet will be overwritten.",
       "Done": "{name} has been created. Welcome to the night.",
-      "ApplyFailed": "Couldn't write to the character sheet: {error}"
+      "ApplyFailed": "Couldn't write to the character sheet: {error}",
+      "CustomPredatorNote": "Check an \"Other\" Predator Type with your Storyteller. The wizard only applies what you enter here; its Advantages and Flaws go in the next steps.",
+      "CompendiumFound": "Compendium found: <strong>{title}</strong>. The clan, Predator Type, Discipline powers and Advantages will be copied from it with their full descriptions.",
+      "CompendiumMissing": "No item compendium is active. The wizard still works; Discipline powers are then picked on the sheet.",
+      "FullDescription": "Full description from the compendium",
+      "PowersNoCompendium": "No item compendium is active, so pick Discipline powers on the sheet afterwards (Disciplines tab). Enable <strong>Wampir 5e – Kompendium (PL)</strong> in this world to choose them here.",
+      "PowersNoDisciplines": "You have no Discipline dots yet. Go back to the Disciplines step.",
+      "PowersNone": "{disc}: the compendium has no powers for this Discipline. Pick them on the sheet afterwards.",
+      "PowerSlot": "Power {n}",
+      "Ritual": "Free ritual",
+      "RitualLabel": "Level 1 ritual",
+      "AmalgamNote": "Amalgam powers (that need dots in a second Discipline) aren't checked here; follow the requirement in their description.",
+      "AdvCompendiumHint": "Start typing a name to pick a Merit, Background or Flaw from the compendium. A matching name sets the type and dots and copies the full description. Other names are added as plain entries."
     },
     "Step": {
       "intro": {
@@ -83,11 +99,15 @@
       },
       "disciplines": {
         "Title": "Disciplines",
-        "Help": "Pick two of your clan Disciplines: one gets <strong>2 dots</strong>, the other <strong>1 dot</strong>. Choose a power for each dot on the sheet afterwards (Disciplines tab)."
+        "Help": "Pick two of your clan Disciplines: one gets <strong>2 dots</strong>, the other <strong>1 dot</strong>. You choose a power for each dot in the Powers step, after your Predator Type."
+      },
+      "powers": {
+        "Title": "Powers",
+        "Help": "<p>Each Discipline dot gives one power. The first power must be level 1, the second at most level 2, and so on. With Blood Sorcery you also get one level 1 ritual; Thin-Blood Alchemy gives one formula.</p><p>Not sure yet? Skip this step and pick powers on the sheet later.</p>"
       },
       "predator": {
         "Title": "Predator Type",
-        "Help": "Your Predator Type is how you usually feed. It gives you a Discipline dot, a specialty and some Advantages and Flaws, and may change your Humanity or Blood Potency. These core-book types are listed; others from supplements can be added later by hand."
+        "Help": "Your Predator Type is how you usually feed. It gives you a Discipline dot, a specialty and some Advantages and Flaws, and may change your Humanity or Blood Potency. These core-book types are listed; for a type from another book (or your own), choose <strong>Other</strong> and enter its rules."
       },
       "advantages": {
         "Title": "Advantages & Flaws",
@@ -123,8 +143,13 @@
       "discPrimary": "Discipline at 2 dots",
       "discSecondary": "Discipline at 1 dot",
       "predator": "Predator Type",
+      "customPredatorName": "Predator Type name",
+      "customPredatorNameHint": "e.g. Tithe Collector, Trapdoor, Roadside Killer",
+      "customPredatorNotes": "Its Advantages and Flaws (reminder)",
+      "customPredatorNotesHint": "e.g. Herd ●●, Dark Secret ● (Flaw)",
       "predatorDisc": "Gain 1 dot in",
       "predatorSpec": "Gain a specialty in",
+      "advNameCompendium": "Name (type to search the compendium)",
       "advName": "Merit / Background / Flaw name",
       "conviction": "Conviction",
       "touchstone": "Touchstone (name, who they are)"
@@ -223,7 +248,8 @@
       "osiris": { "Name": "Osiris", "Desc": "You are a celebrity or cult figure and feed on your fans or followers.", "Notes": "Three dots split between Fame and Herd; two Flaw dots split between Enemies and Mythic Flaws. Blood Sorcery is only an option for Tremere and Banu Haqim." },
       "sandman": { "Name": "Sandman", "Desc": "You feed on people who are asleep.", "Notes": "Resources ● (Background)." },
       "scenequeen": { "Name": "Scene Queen", "Desc": "You feed within a subculture or scene where you have status.", "Notes": "Fame ●, Contacts ● (Backgrounds); Disliked ● or Prey Exclusion (outside your scene) ● (Flaw)." },
-      "siren": { "Name": "Siren", "Desc": "You feed by seducing your victims.", "Notes": "Looks: Beautiful ●● (Merit), Enemy ● (Flaw: a spurned lover)." }
+      "siren": { "Name": "Siren", "Desc": "You feed by seducing your victims.", "Notes": "Looks: Beautiful ●● (Merit), Enemy ● (Flaw: a spurned lover)." },
+      "custom": { "Name": "Other (enter your own)", "Desc": "A Predator Type from another book or one your table made up. Copy its rules below: the Discipline it improves, its specialty, and any Humanity or Blood Potency change. Add its Advantages and Flaws in the Advantages step, ticking \"Predator/extra\".", "Notes": "" }
     },
     "Spec": {
       "Stickups": "Stickups", "Grappling": "Grappling",
@@ -247,11 +273,17 @@
       "disciplines": "Choose both clan Disciplines.",
       "disciplinesSame": "Choose two different Disciplines.",
       "predator": "Choose a Predator Type.",
+      "customPredatorName": "Name your Predator Type.",
+      "customPredatorSkill": "Choose the Skill for your Predator Type specialty.",
       "predatorDisc": "Choose the Discipline your Predator Type improves.",
       "predatorSpec": "Name your Predator Type specialty.",
       "advName": "Every Merit, Background and Flaw needs a name.",
       "advDots": "Spend exactly {n} dots on Merits and Backgrounds (now {have}).",
-      "flawDots": "Take exactly {n} dots of Flaws (now {have})."
+      "flawDots": "Take exactly {n} dots of Flaws (now {have}).",
+      "powers": "{disc}: choose a power for every dot.",
+      "powerDup": "{disc}: each power can be taken only once.",
+      "powerLevel": "{disc}: the first power must be level 1, the second at most level 2, and so on.",
+      "ritual": "Choose your free level 1 ritual."
     }
   }
 }

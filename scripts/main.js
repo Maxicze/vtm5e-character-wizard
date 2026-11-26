@@ -19,6 +19,15 @@ Hooks.once("init", () => {
     default: false
   });
 
+  game.settings.register(MODULE_ID, "useCompendium", {
+    name: "VTMWIZ.Settings.compendium.Name",
+    hint: "VTMWIZ.Settings.compendium.Hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
   // Small API so a macro can open it: game.modules.get("vtm5e-character-wizard").api.open(actor)
   game.modules.get(MODULE_ID).api = { open: (actor) => CharacterWizard.open(actor) };
 });
