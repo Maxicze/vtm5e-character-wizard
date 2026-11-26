@@ -1,0 +1,257 @@
+{
+  "VTMWIZ": {
+    "Title": "Character Creation: {name}",
+    "Banner": "This character is still empty. Want a step-by-step guide?",
+    "OpenButton": "Character Creation Wizard",
+    "Settings": {
+      "strict": {
+        "Name": "Strict rules check",
+        "Hint": "When on, players can't move to the next step until it follows the core-book creation rules. Turn off to allow house rules."
+      },
+      "always": {
+        "Name": "Always show wizard button",
+        "Hint": "Show the wizard button on every vampire sheet you own, not only on empty ones."
+      }
+    },
+    "UI": {
+      "Choose": "— choose —",
+      "StepOk": "This step is complete.",
+      "StepOf": "Step {n} of {total}",
+      "Back": "Back",
+      "Next": "Next",
+      "Skip": "Skip",
+      "SkipHint": "Leave this for later. Nothing from this step is checked or written to the sheet.",
+      "Later": "to fill in later",
+      "Finish": "Create character",
+      "AnyDiscipline": "Any (choose freely)",
+      "ClanDisciplines": "Clan Disciplines",
+      "Bane": "Bane",
+      "Compulsion": "Compulsion",
+      "ThinBloodAge": "Thin-bloods are always recently Embraced, very high Generation vampires with Blood Potency 0.",
+      "GenerationN": "{n}th Generation",
+      "Derived": "Health will be Stamina + 3 = <strong>{health}</strong>. Willpower will be Composure + Resolve = <strong>{willpower}</strong>.",
+      "Required": "required",
+      "RequiredSpecialties": "Required specialties",
+      "FreeSpecialty": "Your free specialty",
+      "ThinBloodDisciplines": "Thin-bloods don't get clan Disciplines. You start with one dot of <strong>Thin-blood Alchemy</strong>; your Storyteller will help you pick a formula.",
+      "PredatorExtras": "Also gain",
+      "Humanity": "Humanity",
+      "BloodPotency": "Blood Potency",
+      "Health": "Health",
+      "Willpower": "Willpower",
+      "ThinBloodPredator": "Thin-bloods don't gain the Predator Type Discipline dot. Ask your Storyteller if they allow a replacement.",
+      "AdvantageDots": "Merits & Backgrounds",
+      "FlawDots": "Flaws",
+      "ThinBloodAdvantages": "Thin-bloods also take 1–3 Thin-blood Merits and the same number of Thin-blood Flaws. Add them as extra rows and tick \"Predator/extra\" so they don't count against the 7 / 2 dots.",
+      "AddAdvantage": "Add Merit, Background or Flaw",
+      "FromPredator": "Predator/extra",
+      "FromPredatorHint": "Tick for advantages granted by your Predator Type (or thin-blood extras). They don't count toward your 7 / 2 dots.",
+      "Remove": "Remove",
+      "AddTouchstone": "Add Touchstone",
+      "SummaryHasErrors": "Some steps don't follow the creation rules yet:",
+      "FinishWarning": "Clicking \"Create character\" writes these values to the sheet, replacing any attributes, skills, disciplines, clan and predator type already there.",
+      "ContinuingWithErrors": "Moving on, even though this step doesn't follow the standard rules.",
+      "ConfirmApply": "Write all choices to <strong>{name}</strong>? Existing values on the sheet will be overwritten.",
+      "Done": "{name} has been created. Welcome to the night.",
+      "ApplyFailed": "Couldn't write to the character sheet: {error}"
+    },
+    "Step": {
+      "intro": {
+        "Title": "Welcome",
+        "Help": "This guide follows the basic character creation steps from the Vampire: The Masquerade 5th Edition core rules. Keep your rulebook and your Storyteller close: the wizard summarises the rules, it doesn't replace them.",
+        "Body": "<p>You will choose, in order: a concept, a clan and how old your vampire is, Attributes, Skills and specialties, Disciplines, a Predator Type, Advantages and Flaws, and finally Convictions and Touchstones. At the end you get a summary, and the wizard fills in the sheet for you. You can go back to any step before you finish.</p><p>Only want the mechanics? Story steps (concept, Advantages, Convictions and Touchstones) have a <strong>Skip</strong> button: fill them in on the sheet later."
+      },
+      "concept": {
+        "Title": "Concept",
+        "Help": "<p>Start with an idea of who your character was in life and who they are now, in a few words.</p><p><strong>Ambition</strong> is a long-term goal that drives them for the whole chronicle. <strong>Desire</strong> is something short-term they want right now, often this session. Meeting your Desire lets you recover Willpower.</p><p>Your <strong>Sire</strong> is the vampire who Embraced you; leave it blank if you don't know.</p><p>Everything here is optional: fill in what you have, or Skip and add it on the sheet later.</p>"
+      },
+      "clan": {
+        "Title": "Clan & Age",
+        "Help": "<p>Your clan gives you three in-clan Disciplines, a <strong>Bane</strong> (a curse of your blood) and a <strong>Compulsion</strong> (behaviour the Beast may force on you after a Messy Critical).</p><p>Then decide how long ago you were Embraced. Most coteries start as <strong>Neonates</strong>; older characters need the Storyteller's permission.</p>"
+      },
+      "attributes": {
+        "Title": "Attributes",
+        "Help": "Spread your Attributes: <strong>one at 4 dots, three at 3, four at 2 and one at 1</strong>. Think about what your character is great at and what is their weak spot."
+      },
+      "skills": {
+        "Title": "Skills",
+        "Help": "Choose one of three Skill distributions and spread the dots. Skills you leave at zero can still be rolled, just without bonus dice (and some mental skills are much harder untrained)."
+      },
+      "specialties": {
+        "Title": "Specialties",
+        "Help": "<p>A specialty is a narrow area where a Skill shines; it gives +1 die when it applies.</p><p>If you have any dots in <strong>Academics, Craft, Performance or Science</strong> you must name a specialty for each of them. Then take <strong>one more free specialty</strong> in any Skill you have dots in. Your Predator Type gives another one later.</p>"
+      },
+      "disciplines": {
+        "Title": "Disciplines",
+        "Help": "Pick two of your clan Disciplines: one gets <strong>2 dots</strong>, the other <strong>1 dot</strong>. Choose a power for each dot on the sheet afterwards (Disciplines tab)."
+      },
+      "predator": {
+        "Title": "Predator Type",
+        "Help": "Your Predator Type is how you usually feed. It gives you a Discipline dot, a specialty and some Advantages and Flaws, and may change your Humanity or Blood Potency. These core-book types are listed; others from supplements can be added later by hand."
+      },
+      "advantages": {
+        "Title": "Advantages & Flaws",
+        "Help": "<p>Spend <strong>7 dots</strong> on Merits and Backgrounds and take <strong>2 dots</strong> of Flaws (Backgrounds or Merits). Examples: Allies, Contacts, Haven, Herd, Resources, Retainers, Status; Linguistics, Looks, Iron Gullet.</p><p>Add the extras from your Predator Type too, ticking \"Predator/extra\" so they don't use your 7 / 2 dots.</p><p>Not sure yet? Skip this step and add them on the sheet later.</p>"
+      },
+      "touchstones": {
+        "Title": "Convictions & Touchstones",
+        "Help": "<p>Choose 1–3 <strong>Convictions</strong>: moral rules your character still holds on to (\"Never harm a child\"). Each Conviction is tied to a <strong>Touchstone</strong>: a living mortal who embodies it. Losing a Touchstone costs you Humanity, so protect them.</p><p>Optional: fill in what you have, or Skip and add them on the sheet later.</p>"
+      },
+      "summary": {
+        "Title": "Summary",
+        "Help": "Check everything below. Starting Hunger is 1. When you are happy, create the character. Afterwards, pick your Discipline powers on the sheet and talk with your Storyteller about spending any starting experience."
+      }
+    },
+    "Field": {
+      "name": "Name",
+      "nameHint": "Character name",
+      "concept": "Concept",
+      "conceptHint": "e.g. burned-out paramedic, nightclub DJ",
+      "ambition": "Ambition",
+      "ambitionHint": "Long-term goal",
+      "desire": "Desire",
+      "desireHint": "What do you want right now?",
+      "sire": "Sire",
+      "sireHint": "Who Embraced you? (optional)",
+      "clan": "Clan",
+      "age": "Age",
+      "generation": "Generation",
+      "skillSpread": "Distribution",
+      "skill": "Skill",
+      "specialty": "Specialty",
+      "specialtyHint": "e.g. Kindred, Knives, Night clubs",
+      "discPrimary": "Discipline at 2 dots",
+      "discSecondary": "Discipline at 1 dot",
+      "predator": "Predator Type",
+      "predatorDisc": "Gain 1 dot in",
+      "predatorSpec": "Gain a specialty in",
+      "advName": "Merit / Background / Flaw name",
+      "conviction": "Conviction",
+      "touchstone": "Touchstone (name, who they are)"
+    },
+    "Group": { "physical": "Physical", "social": "Social", "mental": "Mental" },
+    "Attr": {
+      "strength": "Strength", "dexterity": "Dexterity", "stamina": "Stamina",
+      "charisma": "Charisma", "manipulation": "Manipulation", "composure": "Composure",
+      "intelligence": "Intelligence", "wits": "Wits", "resolve": "Resolve"
+    },
+    "Skill": {
+      "athletics": "Athletics", "brawl": "Brawl", "craft": "Craft", "drive": "Drive", "firearms": "Firearms",
+      "larceny": "Larceny", "melee": "Melee", "stealth": "Stealth", "survival": "Survival",
+      "animalken": "Animal Ken", "etiquette": "Etiquette", "insight": "Insight", "intimidation": "Intimidation",
+      "leadership": "Leadership", "performance": "Performance", "persuasion": "Persuasion",
+      "streetwise": "Streetwise", "subterfuge": "Subterfuge",
+      "academics": "Academics", "awareness": "Awareness", "finance": "Finance", "investigation": "Investigation",
+      "medicine": "Medicine", "occult": "Occult", "politics": "Politics", "science": "Science", "technology": "Technology"
+    },
+    "Disc": {
+      "animalism": "Animalism", "auspex": "Auspex", "celerity": "Celerity", "dominate": "Dominate",
+      "fortitude": "Fortitude", "obfuscate": "Obfuscate", "potence": "Potence", "presence": "Presence",
+      "protean": "Protean", "sorcery": "Blood Sorcery", "oblivion": "Oblivion", "alchemy": "Thin-blood Alchemy"
+    },
+    "Clan": {
+      "banuhaqim": "Banu Haqim", "brujah": "Brujah", "gangrel": "Gangrel", "hecata": "Hecata",
+      "lasombra": "Lasombra", "malkavian": "Malkavian", "ministry": "The Ministry", "nosferatu": "Nosferatu",
+      "ravnos": "Ravnos", "salubri": "Salubri", "toreador": "Toreador", "tremere": "Tremere",
+      "tzimisce": "Tzimisce", "ventrue": "Ventrue", "caitiff": "Caitiff", "thinblood": "Thin-blood"
+    },
+    "ClanBane": {
+      "banuhaqim": "Hungry for Kindred blood: tasting another vampire's vitae risks a frenzy to keep drinking.",
+      "brujah": "Short fuse: resisting fury frenzy is harder.",
+      "gangrel": "Bestial: each frenzy leaves animal features that hinder you for a while.",
+      "hecata": "Painful Kiss: your bite hurts instead of bringing bliss, making feeding harder.",
+      "lasombra": "Distorted image: no true reflection, warped recordings, trouble with modern tech.",
+      "malkavian": "Fractured mind: when your Bane triggers, a mental affliction penalises your rolls.",
+      "ministry": "Abhors the light: bright light hurts you more and hinders your actions.",
+      "nosferatu": "Hideous: you can't pass as human without supernatural help.",
+      "ravnos": "Doomed: resting in the same place twice in a row burns you.",
+      "salubri": "Hunted: your blood tempts other Kindred, and your third eye weeps blood when you use Disciplines.",
+      "toreador": "Aesthetic fixation: ugly surroundings make it hard to focus.",
+      "tremere": "Deficient blood: you struggle to create blood bonds.",
+      "tzimisce": "Grounded: you must rest surrounded by your chosen charge (earth, a place, people) or suffer.",
+      "ventrue": "Rarefied tastes: you can only feed from one specific kind of mortal.",
+      "caitiff": "No clan Bane, but Kindred society distrusts you and teachers are hard to find.",
+      "thinblood": "No clan Bane, but your blood is weak: you get Thin-blood Merits and Flaws instead."
+    },
+    "ClanCompulsion": {
+      "banuhaqim": "Judgment — punish someone who has done wrong.",
+      "brujah": "Rebellion — defy whoever holds authority in the scene.",
+      "gangrel": "Feral impulses — act like an animal.",
+      "hecata": "Morbidity — obsess over death and decay.",
+      "lasombra": "Ruthlessness — get ahead no matter the cost.",
+      "malkavian": "Delusion — your perceptions become distorted.",
+      "ministry": "Transgression — push someone to break their limits.",
+      "nosferatu": "Cryptophilia — hunt for secrets.",
+      "ravnos": "Tempting fate — take the most daring path.",
+      "salubri": "Affective empathy — you must help someone's suffering.",
+      "toreador": "Obsession — fixate on something beautiful.",
+      "tremere": "Perfectionism — nothing less than flawless will do.",
+      "tzimisce": "Covetousness — you must possess something.",
+      "ventrue": "Arrogance — make someone obey you.",
+      "caitiff": "None.",
+      "thinblood": "None."
+    },
+    "Age": { "childe": "Childe (very recent Embrace)", "neonate": "Neonate (standard)", "ancilla": "Ancilla (older, ST approval)" },
+    "AgeHelp": {
+      "childe": "Embraced only recently and barely knows the rules of the night. Blood Potency 0.",
+      "neonate": "The usual starting point: Embraced within the last few decades. Blood Potency 1.",
+      "ancilla": "An older, established vampire. Blood Potency 2. The rulebook adjusts Humanity, advantages and experience for ancillae — agree on the details with your Storyteller."
+    },
+    "Spread": {
+      "jack": "Jack of all trades",
+      "balanced": "Balanced",
+      "specialist": "Specialist"
+    },
+    "SpreadHelp": {
+      "jack": "One Skill at 3, eight at 2, ten at 1. A bit of everything.",
+      "balanced": "Three Skills at 3, five at 2, seven at 1.",
+      "specialist": "One Skill at 4, three at 3, three at 2, three at 1. Very good at a few things."
+    },
+    "SpecHint": {
+      "academics": "e.g. History, Law, Literature",
+      "craft": "e.g. Carpentry, Painting, Sewing",
+      "performance": "e.g. Dance, Singing, Stand-up",
+      "science": "e.g. Chemistry, Biology, Physics"
+    },
+    "Predator": {
+      "alleycat": { "Name": "Alleycat", "Desc": "You take blood by force: mugging, threatening or overpowering victims.", "Notes": "Contacts (criminal) ●●●." },
+      "bagger": { "Name": "Bagger", "Desc": "You feed on bagged blood from hospitals, blood banks or the black market. Not for Ventrue.", "Notes": "Iron Gullet ●●● (Merit), Enemy ●● (Flaw). Blood Sorcery is only an option for Tremere and Banu Haqim." },
+      "bloodleech": { "Name": "Blood Leech", "Desc": "You feed on other vampires — a crime among Kindred.", "Notes": "Dark Secret: Diablerist ●● or Shunned ●● (Flaw), Prey Exclusion: mortals ●● (Flaw). Humanity −1, Blood Potency +1." },
+      "cleaver": { "Name": "Cleaver", "Desc": "You secretly feed on your own mortal family or friends.", "Notes": "Herd ●● (Background), Dark Secret: Cleaver ● (Flaw)." },
+      "consensualist": { "Name": "Consensualist", "Desc": "You only feed with the victim's consent, usually under some pretext.", "Notes": "Dark Secret: Masquerade breacher ● (Flaw), Prey Exclusion: non-consenting ● (Flaw). Humanity +1." },
+      "farmer": { "Name": "Farmer", "Desc": "You feed on animals only. Not for Ventrue or vampires of Blood Potency 3+.", "Notes": "Vegan ●● (Feeding Flaw). Humanity +1." },
+      "osiris": { "Name": "Osiris", "Desc": "You are a celebrity or cult figure and feed on your fans or followers.", "Notes": "Three dots split between Fame and Herd; two Flaw dots split between Enemies and Mythic Flaws. Blood Sorcery is only an option for Tremere and Banu Haqim." },
+      "sandman": { "Name": "Sandman", "Desc": "You feed on people who are asleep.", "Notes": "Resources ● (Background)." },
+      "scenequeen": { "Name": "Scene Queen", "Desc": "You feed within a subculture or scene where you have status.", "Notes": "Fame ●, Contacts ● (Backgrounds); Disliked ● or Prey Exclusion (outside your scene) ● (Flaw)." },
+      "siren": { "Name": "Siren", "Desc": "You feed by seducing your victims.", "Notes": "Looks: Beautiful ●● (Merit), Enemy ● (Flaw: a spurned lover)." }
+    },
+    "Spec": {
+      "Stickups": "Stickups", "Grappling": "Grappling",
+      "Lockpicking": "Lock-picking", "BlackMarket": "Black market",
+      "Kindred": "Kindred", "AgainstKindred": "Against Kindred",
+      "Gaslighting": "Gaslighting", "Coverups": "Cover-ups",
+      "Phlebotomy": "Phlebotomy", "Vessels": "Vessels",
+      "SpecificAnimal": "(specific animal)", "Hunting": "Hunting",
+      "SpecificTradition": "(specific tradition)", "SpecificEntertainment": "(specific entertainment)",
+      "Anesthetics": "Anesthetics", "BreakIn": "Break-in",
+      "SpecificScene": "(your scene)", "Seduction": "Seduction"
+    },
+    "AdvType": { "background": "Background", "merit": "Merit", "flaw": "Flaw" },
+    "Err": {
+      "clan": "Choose a clan.",
+      "attributes": "Attributes must be: one at 4, three at 3, four at 2, one at 1.",
+      "skills": "Skill dots don't match the chosen distribution.",
+      "specRequired": "{skill} has dots, so it needs a specialty.",
+      "specFree": "Choose a Skill and name your free specialty.",
+      "specNoDots": "The free specialty must be in a Skill you have dots in.",
+      "disciplines": "Choose both clan Disciplines.",
+      "disciplinesSame": "Choose two different Disciplines.",
+      "predator": "Choose a Predator Type.",
+      "predatorDisc": "Choose the Discipline your Predator Type improves.",
+      "predatorSpec": "Name your Predator Type specialty.",
+      "advName": "Every Merit, Background and Flaw needs a name.",
+      "advDots": "Spend exactly {n} dots on Merits and Backgrounds (now {have}).",
+      "flawDots": "Take exactly {n} dots of Flaws (now {have})."
+    }
+  }
+}

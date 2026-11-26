@@ -1,0 +1,117 @@
+/* ---------- Banner on the character sheet ---------- */
+.vtmwiz-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8b0000;
+  border-radius: 6px;
+  background: rgba(139, 0, 0, 0.15);
+  flex: 0 0 auto;
+}
+.vtmwiz-banner button {
+  flex: 0 0 auto;
+  width: auto;
+  background: #8b0000;
+  color: #fff;
+  border: none;
+  padding: 0.25rem 0.75rem;
+}
+
+/* ---------- Wizard window ---------- */
+.vtmwiz .window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+.vtmwiz h2 { margin: 0; border-bottom: 1px solid #8b0000; }
+.vtmwiz h3 { margin: 0.5rem 0 0.25rem; font-size: 1.05em; }
+
+.vtmwiz-progress {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vtmwiz-progress li {
+  flex: 1;
+  text-align: center;
+  font-size: 0.8em;
+  padding: 2px 0;
+  border-radius: 3px;
+  background: rgba(127, 127, 127, 0.25);
+}
+.vtmwiz-progress li.done { background: rgba(139, 0, 0, 0.45); color: #fff; }
+.vtmwiz-progress li.active { background: #8b0000; color: #fff; font-weight: bold; }
+
+.vtmwiz-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.vtmwiz-help {
+  font-style: italic;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  border-left: 3px solid #8b0000;
+  background: rgba(127, 127, 127, 0.12);
+}
+.vtmwiz-help p { margin: 0 0 0.4rem; }
+
+.vtmwiz-card {
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid rgba(127, 127, 127, 0.5);
+  border-radius: 6px;
+}
+.vtmwiz-card.vtmwiz-warn { border-color: #c26a00; }
+.vtmwiz-card p { margin: 0.25rem 0; }
+.vtmwiz-note { font-size: 0.9em; opacity: 0.85; }
+
+.vtmwiz-cols { display: flex; gap: 1rem; }
+.vtmwiz-col { flex: 1; min-width: 0; }
+.vtmwiz-col .form-group label { flex: 1; }
+.vtmwiz-col .form-group select { flex: 0 0 5.5em; }
+
+.vtmwiz-stacked { flex-direction: column; align-items: flex-start; }
+.vtmwiz-radio { display: flex; align-items: center; gap: 0.4rem; }
+
+.vtmwiz-tracker { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.25rem 0 0.5rem; }
+.vtmwiz-chip {
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(127, 127, 127, 0.6);
+  font-size: 0.9em;
+}
+.vtmwiz-chip.ok { border-color: #2e7d32; background: rgba(46, 125, 50, 0.2); }
+.vtmwiz-chip.over { border-color: #c62828; background: rgba(198, 40, 40, 0.2); }
+
+.vtmwiz-tag {
+  font-size: 0.75em;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #8b0000;
+  color: #fff;
+}
+
+.vtmwiz-row { display: flex; gap: 0.4rem; margin-bottom: 0.3rem; align-items: center; }
+.vtmwiz-row input[type="text"] { flex: 2; }
+.vtmwiz-row select { flex: 1; }
+.vtmwiz-row button { flex: 0 0 2.2em; }
+
+.vtmwiz-summary { width: 100%; }
+.vtmwiz-summary th { text-align: left; width: 30%; vertical-align: top; }
+
+.vtmwiz-errors { margin: 0; padding: 0.3rem 0.5rem 0.3rem 1.5rem; color: #c62828; font-size: 0.9em; }
+.vtmwiz-ok { margin: 0; color: #2e7d32; font-size: 0.9em; }
+
+.vtmwiz-footer { display: flex; gap: 0.5rem; justify-content: space-between; }
+.vtmwiz-footer button { flex: 0 0 auto; width: auto; min-width: 8em; }
+.vtmwiz-primary { background: #8b0000 !important; color: #fff !important; }
+.vtmwiz-check { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; font-size: 0.85em; white-space: nowrap; }
+.vtmwiz-footer-right { display: flex; gap: 0.5rem; }
+.vtmwiz-later { opacity: 0.6; }
