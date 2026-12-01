@@ -1,4 +1,4 @@
-# VtM5e Character Creation Wizard
+# Maxicze's VtM5e Character Creation Wizard
 
 A Foundry VTT module for the **World of Darkness 5e** system (`wod5e`). It adds a
 **Character Creation Wizard** button to empty Vampire character sheets. The wizard walks
