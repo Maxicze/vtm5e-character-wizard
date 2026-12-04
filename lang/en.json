@@ -14,7 +14,7 @@
       },
       "compendium": {
         "Name": "Use item compendium",
-        "Hint": "When a Vampire 5e item compendium module is active (Wampir 5e – Kompendium (PL) or the English V5 compendium), the wizard copies the clan, Predator Type, Discipline powers and Advantages from it, with their full descriptions. Without one, the wizard works as before."
+        "Hint": "When a supported Vampire 5e item compendium module is active in the world (a bilingual PL + EN one is used in the client's language), the wizard copies the clan, Predator Type, Discipline powers and Advantages from it, with their full descriptions. Without one, the wizard works as before."
       }
     },
     "UI": {
@@ -62,7 +62,7 @@
       "CompendiumFound": "Compendium found: <strong>{title}</strong>. The clan, Predator Type, Discipline powers and Advantages will be copied from it with their full descriptions.",
       "CompendiumMissing": "No item compendium is active. The wizard still works; Discipline powers are then picked on the sheet.",
       "FullDescription": "Full description from the compendium",
-      "PowersNoCompendium": "No item compendium is active, so pick Discipline powers on the sheet afterwards (Disciplines tab). Enable <strong>Wampir 5e – Kompendium (PL)</strong> in this world to choose them here.",
+      "PowersNoCompendium": "No item compendium is active, so pick Discipline powers on the sheet afterwards (Disciplines tab). Enable a supported item compendium module in this world to choose them here.",
       "PowersNoDisciplines": "You have no Discipline dots yet. Go back to the Disciplines step.",
       "PowersNone": "{disc}: the compendium has no powers for this Discipline. Pick them on the sheet afterwards.",
       "PowerSlot": "Power {n}",

@@ -14,7 +14,7 @@
       },
       "compendium": {
         "Name": "Używaj kompendium przedmiotów",
-        "Hint": "Gdy w świecie jest włączony moduł kompendium do Wampira 5e (Wampir 5e – Kompendium (PL) lub angielskie kompendium V5), kreator kopiuje z niego klan, Typ Drapieżnictwa, moce Dyscyplin oraz Zalety, Zaplecze i Wady z pełnymi opisami. Bez kompendium kreator działa jak dotąd."
+        "Hint": "Gdy w świecie jest włączony obsługiwany moduł kompendium do Wampira 5e (dwujęzyczny PL + EN jest używany w języku klienta), kreator kopiuje z niego klan, Typ Drapieżnictwa, moce Dyscyplin oraz Zalety, Zaplecze i Wady z pełnymi opisami. Bez kompendium kreator działa jak dotąd."
       }
     },
     "UI": {
@@ -62,7 +62,7 @@
       "CompendiumFound": "Wykryto kompendium: <strong>{title}</strong>. Klan, Typ Drapieżnictwa, moce Dyscyplin oraz Zalety, Zaplecze i Wady zostaną skopiowane z niego razem z pełnymi opisami.",
       "CompendiumMissing": "Nie wykryto kompendium przedmiotów. Kreator działa normalnie, a moce Dyscyplin wybierzesz potem na karcie.",
       "FullDescription": "Pełny opis z kompendium",
-      "PowersNoCompendium": "Kompendium przedmiotów nie jest włączone, więc moce Dyscyplin wybierzesz potem na karcie (zakładka Dyscypliny). Włącz w świecie moduł <strong>Wampir 5e – Kompendium (PL)</strong>, aby wybrać je tutaj.",
+      "PowersNoCompendium": "Kompendium przedmiotów nie jest włączone, więc moce Dyscyplin wybierzesz potem na karcie (zakładka Dyscypliny). Włącz w świecie obsługiwany moduł kompendium, aby wybrać je tutaj.",
       "PowersNoDisciplines": "Nie masz jeszcze kropek Dyscyplin. Wróć do kroku Dyscypliny.",
       "PowersNone": "{disc}: w kompendium nie ma mocy tej Dyscypliny. Wybierzesz je potem na karcie.",
       "PowerSlot": "Moc {n}",

@@ -6,8 +6,14 @@
  */
 import { MODULE_ID } from "./data.js";
 
-/** Known compendium modules, in order of preference (first = Polish). */
-export const COMPENDIUM_MODULES = ["wampir-5e-kompendium-pl", "vampire-the-masquerade-5e-compendium"];
+/**
+ * Known compendium modules, in order of preference.
+ * "maxicze-vtm5e-zasoby" holds both languages: packs named "pl-*" and "en-*" (flag "lang"); it replaces
+ * the older single-language modules, which stay here only as fallbacks for worlds that still have them.
+ */
+export const BILINGUAL_MODULE = "maxicze-vtm5e-zasoby";
+export const COMPENDIUM_MODULES = [BILINGUAL_MODULE, "wampir-5e-kompendium-pl", "vampire-the-masquerade-5e-compendium"];
+const packLang = () => (game.i18n.lang === "pl" ? "pl" : "en");
 
 /** Item ids shared by the Polish compendium and the English one it was translated from. */
 const CLAN_IDS = {
@@ -29,6 +35,9 @@ const CLAN_NAMES_EN = {
   thinblood: "Thin-Blood"
 };
 
+/** Packs whose "feature" items are not Merits/Backgrounds/Flaws (Loresheet levels, Discipline descriptions). */
+const NON_ADVANTAGE_PACKS = /karty-fabuly|loresheets|dyscypliny|disciplines/;
+
 const INDEX_FIELDS = ["system.description", "system.bane", "system.discipline", "system.level", "system.featuretype", "system.points"];
 const norm = (s) => (s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 
@@ -45,7 +54,8 @@ class CompendiumSource {
   get module() {
     if (!this.enabled) return null;
     const active = COMPENDIUM_MODULES.map((id) => game.modules.get(id)).filter((m) => m?.active);
-    if (game.i18n.lang !== "pl") active.sort((a, b) => (a.id === COMPENDIUM_MODULES[0]) - (b.id === COMPENDIUM_MODULES[0]));
+    // Single-language modules: prefer the one matching the client language. The bilingual one always wins.
+    if (game.i18n.lang !== "pl") active.sort((a, b) => (a.id === "wampir-5e-kompendium-pl") - (b.id === "wampir-5e-kompendium-pl"));
     return active[0] ?? null;
   }
 
@@ -56,11 +66,12 @@ class CompendiumSource {
     if (this.data?.module === mod) return Promise.resolve(this.data);
     this.#loading ??= (async () => {
       const entries = [];
-      const packs = game.packs.filter((p) => p.documentName === "Item" && p.metadata.packageName === mod.id);
+      const packs = game.packs.filter((p) => p.documentName === "Item" && p.metadata.packageName === mod.id
+        && (mod.id !== BILINGUAL_MODULE || (p.metadata.flags?.lang ?? p.metadata.name.slice(0, 2)) === packLang()));
       for (const pack of packs) {
         try {
           const index = await pack.getIndex({ fields: INDEX_FIELDS });
-          for (const e of index) entries.push({ ...e, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}` });
+          for (const e of index) entries.push({ ...e, pack: pack.metadata.name, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}` });
         } catch (err) {
           console.warn(`${MODULE_ID} | could not read compendium ${pack.collection}`, err);
         }
@@ -103,10 +114,13 @@ class CompendiumSource {
       .sort((a, b) => (a.system.level - b.system.level) || a.name.localeCompare(b.name, game.i18n.lang));
   }
 
-  /** Merits, Backgrounds and Flaws. */
+  /**
+   * Merits, Backgrounds and Flaws. Loresheet levels and Discipline descriptions are also stored as
+   * "background" features in some packs, so those packs are left out.
+   */
   features() {
     return this.#byType("feature")
-      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype))
+      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype) && !NON_ADVANTAGE_PACKS.test(e.pack ?? ""))
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 
@@ -115,7 +129,14 @@ class CompendiumSource {
     const key = norm(name);
     if (!key) return null;
     const list = this.features();
-    return list.find((e) => e.name === name) ?? list.find((e) => norm(e.name) === key) ?? null;
+    // Polish entries may carry the original English name: "Natręci (Stalkers)", "Sprzymierzeńcy (Solidność) [Allies (Reliability)]",
+    // and names may start with dots or "Wada: (••)" / "Flaw: (••)": "• Bloodhound", "Flaw: (••) Shunned".
+    const bare = (n) => norm(n.replace(/^\s*(wada|flaw)\s*:\s*/i, "").replace(/^\s*\(?[•●]+\)?\s*/, "")
+      .replace(/\s*\[[^\]]*\]\s*$/, "").replace(/\s*\([^()]*\)\s*$/, ""));
+    // The original English name in the last brackets also matches: "Izolowany (Shunned)" for "Shunned".
+    const english = (n) => norm(n.match(/\[([^\]]+)\]\s*$/)?.[1] ?? n.match(/\(([^()]+)\)\s*$/)?.[1] ?? "");
+    return list.find((e) => e.name === name) ?? list.find((e) => norm(e.name) === key)
+      ?? list.find((e) => bare(e.name) === key) ?? list.find((e) => english(e.name) === key) ?? null;
   }
 
   byUuid(uuid) {

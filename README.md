@@ -35,8 +35,10 @@ What gets written to the actor:
 
 The wizard works on its own. If a Vampire 5e item compendium module is also active in the world, the wizard uses it:
 
-- **Wampir 5e – Kompendium (PL)** (`wampir-5e-kompendium-pl`), preferred for Polish clients
-- the English **Vampire the Masquerade 5e Compendium** (`vampire-the-masquerade-5e-compendium`)
+- a bilingual PL + EN compendium with id `maxicze-vtm5e-zasoby` (preferred; a private, offline module — not published). Polish clients get its `pl-*` packs, everyone else its `en-*` packs
+- older single-language modules, if a world still has one: `wampir-5e-kompendium-pl`, `vampire-the-masquerade-5e-compendium`
+
+The wizard only detects these; it does not ship or download any compendium content.
 
 With a compendium active:
 - the clan and Predator Type steps show the full text from the compendium;
