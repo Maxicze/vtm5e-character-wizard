@@ -27,7 +27,7 @@ Attributes, Skills and Disciplines are set by clicking dots, as on the character
 
 ## With the Compendium Browser & XP Shop
 
-If `vtm5e-compendium-browser` (V 1.0.0+) is active, the Thin-blood, Flaws, Advantages, Disciplines and Powers steps
+If `vtm5e-compendium-browser` (Ver. 1.0.0+) is active, the Thin-blood, Flaws, Advantages, Disciplines and Powers steps
 open the shop's picker, limited to that step and showing the free dots left. After the summary the shop opens so the
 starting XP can be spent. Without the shop the wizard uses its own forms and Discipline list.
 
