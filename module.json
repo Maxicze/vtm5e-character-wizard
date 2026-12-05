@@ -1,8 +1,8 @@
 {
   "id": "vtm5e-character-wizard",
-  "title": "Maxicze's VtM5e Character Creation Wizard",
+  "title": "W.o.D.5e Character Creation Wizard",
   "description": "Adds a button to empty Vampire character sheets (WoD5e system) that walks a player step by step through basic V5 character creation. English and Polish.",
-  "version": "2.1.0",
+  "version": "1.0.0",
   "authors": [
     {
       "name": "Maxicze",
@@ -19,6 +19,13 @@
         "id": "wod5e",
         "type": "system",
         "compatibility": {}
+      }
+    ],
+    "recommends": [
+      {
+        "id": "vtm5e-compendium-browser",
+        "type": "module",
+        "reason": "Pick Flaws, Advantages, Disciplines and powers in the shop window, then spend the starting XP"
       }
     ]
   },
@@ -42,5 +49,5 @@
   ],
   "url": "https://github.com/Maxicze/vtm5e-character-wizard",
   "manifest": "https://github.com/Maxicze/vtm5e-character-wizard/releases/latest/download/module.json",
-  "download": "https://github.com/Maxicze/vtm5e-character-wizard/releases/download/v2.1.0/vtm5e-character-wizard.zip"
+  "download": "https://github.com/Maxicze/vtm5e-character-wizard/releases/download/V1.0.0/vtm5e-character-wizard.zip"
 }

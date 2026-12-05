@@ -38,7 +38,7 @@ const CLAN_NAMES_EN = {
 /** Packs whose "feature" items are not Merits/Backgrounds/Flaws (Loresheet levels, Discipline descriptions). */
 const NON_ADVANTAGE_PACKS = /karty-fabuly|loresheets|dyscypliny|disciplines/;
 
-const INDEX_FIELDS = ["system.description", "system.bane", "system.discipline", "system.level", "system.featuretype", "system.points"];
+const INDEX_FIELDS = ["system.description", "system.bane", "system.discipline", "system.level", "system.featuretype", "system.points", `flags.${BILINGUAL_MODULE}`];
 const norm = (s) => (s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 
 class CompendiumSource {
@@ -120,7 +120,13 @@ class CompendiumSource {
    */
   features() {
     return this.#byType("feature")
-      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype) && !NON_ADVANTAGE_PACKS.test(e.pack ?? ""))
+      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype) && !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && !isThinBloodEntry(e))
+      .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+  }
+
+  /** Thin-blood Merits and Flaws (no dots, their own group). */
+  thinBlood() {
+    return this.#byType("feature").filter((e) => !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && isThinBloodEntry(e))
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 
@@ -157,4 +163,27 @@ export const compendium = new CompendiumSource();
 /** Is this compendium advantage a Flaw? Some packs file Flaws under "background" with a "Flaw:"/"Wada:" name. */
 export function isFlawEntry(entry) {
   return entry.system?.featuretype === "flaw" || /^(wada|flaw)\b/i.test(entry.name.trim());
+}
+
+/** Thin-blood Merit / Flaw: tagged with its group by maxicze-vtm5e-zasoby, or named so. */
+export function isThinBloodEntry(entry) {
+  const b = entry.flags?.[BILINGUAL_MODULE]?.browser ?? {};
+  const text = norm(`${b.group ?? ""} ${(b.tags ?? []).join(" ")}`.replace(/ł/gi, "l"));
+  return /slabejkrwi|thinblood/.test(text);
+}
+
+/** Rule ids (from maxicze-vtm5e-zasoby tags) of the corebook Merits that give Disciplines to thin-bloods. */
+const RULE_ALCHEMIST = "wXoKDvKVoa3VOqWf";
+const RULE_AFFINITY = "KBHSJWEDlIFfiNTs";
+
+/** Which built-in thin-blood Merit an entry is ("alchemist", "disciplineAffinity"), from its rule id or name. */
+export function thinBloodRole(t) {
+  if (t.key) return t.key;
+  const rule = t.ruleId ?? "";
+  if (rule.endsWith(RULE_ALCHEMIST)) return "alchemist";
+  if (rule.endsWith(RULE_AFFINITY)) return "disciplineAffinity";
+  const n = norm(t.name);
+  if (/alchemi(st|k)/.test(n)) return "alchemist";
+  if (/affinity|bliskoscdyscypliny/.test(n)) return "disciplineAffinity";
+  return null;
 }

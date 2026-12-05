@@ -59,11 +59,15 @@ export const CLANS = {
   thinblood: ["alchemy"]
 };
 
-/** Age tiers -> Blood Potency and allowed Generations. */
+/**
+ * Age tiers (corebook "Sea of Time", EN p. 137 / PL s. 151): Blood Potency, Generations and what the age adds.
+ * Childer of the 12th/13th Generation have Blood Potency 1 like neonates; thin-bloods (14th-16th) are always childer.
+ * Ancillae add 2 dots of Advantages and 2 of Flaws and lose 1 Humanity.
+ */
 export const AGE_TIERS = {
-  childe: { bloodPotency: 0, generations: ["13", "12"] },
-  neonate: { bloodPotency: 1, generations: ["13", "12"] },
-  ancilla: { bloodPotency: 2, generations: ["11", "10"] }
+  childe: { bloodPotency: 1, generations: ["13", "12"], xp: 0, advantages: 0, flaws: 0, humanity: 0 },
+  neonate: { bloodPotency: 1, generations: ["13", "12"], xp: 15, advantages: 0, flaws: 0, humanity: 0 },
+  ancilla: { bloodPotency: 2, generations: ["11", "10"], xp: 35, advantages: 2, flaws: 2, humanity: -1 }
 };
 export const THINBLOOD_GENERATIONS = ["14", "15", "16"];
 
@@ -126,6 +130,18 @@ export const PREDATOR_TYPES = {
     humanity: 0, bloodPotency: 0
   }
 };
+
+/** Free Discipline dots of a new vampire: one Discipline at 2, one at 1 (clan Disciplines; any for Caitiff). */
+export const DISCIPLINE_SPREAD = { 2: 1, 1: 1 };
+
+/**
+ * Thin-blood Merits and Flaws (corebook EN p. 182-184): no dots, 1-3 Merits and the same number of Flaws.
+ * Used when no item compendium is active; with one, the compendium's entries are offered instead.
+ */
+export const THINBLOOD_MERITS = ["alchemist", "anarchComrades", "camarillaContact", "catenatingBlood", "dayDrinker",
+  "disciplineAffinity", "lifelike", "vampiricResilience"];
+export const THINBLOOD_FLAWS = ["babyTeeth", "bestialTemper", "branded", "clanCurse", "deadFlesh", "mortalFrailty",
+  "shunned", "vitaeDependency"];
 
 export const BASE_HUMANITY = 7;
 export const ADVANTAGE_DOTS = 7;

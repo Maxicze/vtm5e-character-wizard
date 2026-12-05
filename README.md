@@ -1,4 +1,4 @@
-# Maxicze's VtM5e Character Creation Wizard
+# W.o.D.5e Character Creation Wizard
 
 A Foundry VTT module for the **World of Darkness 5e** system (`wod5e`). It adds a
 **Character Creation Wizard** button to empty Vampire character sheets. The wizard walks
@@ -9,16 +9,27 @@ Languages: English, Polski (it follows the Foundry client language).
 ## Steps
 
 1. Concept: name, concept, Ambition, Desire, Sire
-2. Clan & age: Childe, Neonate or Ancilla. Sets Generation and Blood Potency. Shows the clan's Bane and Compulsion.
+2. Clan & age: Childe (Blood Potency 1, 0 XP), Neonate (Blood Potency 1, 15 XP) or Ancilla (Blood Potency 2, 35 XP, +2 Advantage dots, +2 Flaw dots, −1 Humanity). Sets Generation. Shows the clan's Bane and Compulsion.
 3. Attributes: one at 4, three at 3, four at 2, one at 1 (counted as you go)
 4. Skills: Jack of all trades, Balanced or Specialist
 5. Specialties: one for each of Academics, Craft, Performance and Science that has dots, plus one free
-6. Disciplines: two clan Disciplines at 2 and 1 dots. Caitiff pick any. Thin-bloods get Alchemy 1.
-7. Predator Type: the 10 core-book types, or **Other** to enter one from another book (or your own): its name, Discipline, specialty and Humanity / Blood Potency change. Adds a Discipline dot and a specialty, and applies the Humanity and Blood Potency changes.
-8. Powers: one power per Discipline dot, plus a level 1 ritual with Blood Sorcery. Needs an item compendium (see below); otherwise powers are picked on the sheet.
-9. Advantages: 7 dots of Merits and Backgrounds, 2 dots of Flaws. Predator extras don't count toward these.
-10. Convictions & Touchstones
-11. Summary, then write to the sheet
+6. Predator Type: the 10 core-book types, or **Other** to enter one from another book (or your own). Adds a Discipline dot and a specialty, and applies the Humanity and Blood Potency changes. Optional for thin-bloods.
+7. Thin-blood Merits & Flaws (thin-bloods only): 1–3 Thin-blood Merits and as many Thin-blood Flaws, no dots. Thin-blood Alchemist gives Alchemy ● and a formula; Discipline Affinity gives ● in a chosen Discipline.
+8. Flaws: 2 dots (more for Ancillae)
+9. Advantages: 7 dots of Merits and Backgrounds (more for Ancillae). Predator extras don't count toward these. Thin-bloods can't take Bonds, Mawla, Retainers or Status.
+10. Disciplines: two clan Disciplines at ●● and ●, plus the Predator Type dot. Caitiff pick any. Thin-bloods only get Disciplines from their Merits.
+11. Powers: one power per Discipline dot, plus a level 1 ritual with Blood Sorcery and a formula with Thin-blood Alchemy. Needs an item compendium (see below); otherwise powers are picked on the sheet.
+12. Convictions & Touchstones
+13. Summary, then write to the sheet. The starting XP for the age is added to the XP history (thin-bloods are always childer: 0 XP).
+
+Flaws and Advantages come before Disciplines, because some Merits give Discipline dots.
+Attributes, Skills and Disciplines are set by clicking dots, as on the character sheet.
+
+## With the Compendium Browser & XP Shop
+
+If `vtm5e-compendium-browser` (V 1.0.0+) is active, the Thin-blood, Flaws, Advantages, Disciplines and Powers steps
+open the shop's picker, limited to that step and showing the free dots left. After the summary the shop opens so the
+starting XP can be spent. Without the shop the wizard uses its own forms and Discipline list.
 
 What gets written to the actor:
 - Attributes and Skills
@@ -43,7 +54,7 @@ The wizard only detects these; it does not ship or download any compendium conte
 With a compendium active:
 - the clan and Predator Type steps show the full text from the compendium;
 - the Powers step lets you pick Discipline powers, rituals and alchemy formulas, with their descriptions;
-- the Advantages step suggests compendium Merits, Backgrounds and Flaws as you type, and fills in their type and dots;
+- without the shop, the Advantages step suggests compendium Merits, Backgrounds and Flaws as you type, and fills in their type and dots;
 - on finish, the clan, Predator Type, powers and matching Advantages are copied from the compendium with their full descriptions, linked back to it.
 
 Anything the compendium doesn't have (for example clans or Disciplines it doesn't cover) falls back to the plain entries.
