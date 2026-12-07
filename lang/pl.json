@@ -374,6 +374,46 @@
         "Desc": "Żywisz się, uwodząc ofiary.",
         "Notes": "Piękny wygląd ●● (Zaleta), Wróg ● (Wada: odtrącony lub zazdrosny partner)."
       },
+      "extortionist": {
+        "Name": "Szantażysta",
+        "Desc": "Zmuszasz ofiary, by krwawiły dla ciebie w zamian za „ochronę” lub inne usługi. (Cults of the Blood Gods)",
+        "Notes": "Rozdziel 3 kropki między Kontakty i Zasoby (Zaplecze), Wróg ●● (Wada: policja albo ofiara, która ci się wymknęła)."
+      },
+      "graverobber": {
+        "Name": "Hiena Cmentarna",
+        "Desc": "Żywisz się świeżymi zwłokami oraz żałobnikami na cmentarzach i w szpitalach. (Cults of the Blood Gods)",
+        "Notes": "Żerowanie: Żelazna gardziel ●●● (Zaleta), Schronienie ● (Zaplecze), Oczywisty drapieżnik ●● (Wada Stada)."
+      },
+      "grimreaper": {
+        "Name": "Ponury Żniwiarz",
+        "Desc": "Żywisz się tylko umierającymi: w hospicjach, domach opieki i schroniskach. (Players Guide)",
+        "Notes": "Sprzymierzeńcy lub Wpływy ● w środowisku medycznym (Zaplecze), Wybiórcze żerowanie: zdrowi śmiertelnicy ● (Wada żerowania)."
+      },
+      "montero": {
+        "Name": "Montero",
+        "Desc": "Twoi słudzy zaganiają ofiary prosto do ciebie, jak naganiacze na polowaniu. (Players Guide)",
+        "Notes": "Słudzy ●● (Zaplecze)."
+      },
+      "pursuer": {
+        "Name": "Prześladowca",
+        "Desc": "Wybierasz ofiarę, za którą nikt nie zatęskni, i tropisz ją przez całą noc. (Players Guide)",
+        "Notes": "Posokowiec ● (Zaleta), Kontakty ● wśród bywalców twojego terenu łowieckiego (Zaplecze)."
+      },
+      "trapdoor": {
+        "Name": "Zapadnia",
+        "Desc": "Budujesz gniazdo i wabisz do niego ofiary. (Players Guide)",
+        "Notes": "Schronienie ● (Zaplecze), do tego Słudzy ●, Stado ● albo druga kropka Schronienia; Wada Schronienia: Odrażające ● lub Nawiedzone ●."
+      },
+      "roadsidekiller": {
+        "Name": "Przydrożny Zabójca",
+        "Desc": "Wiecznie w drodze, żywisz się włóczęgami i podróżnymi, za którymi nikt nie zatęskni. (Live from the Succubus Club)",
+        "Notes": "Stado ●● wędrujących ofiar (Zaplecze), Wybiórcze żerowanie: miejscowi (Wada)."
+      },
+      "tithecollector": {
+        "Name": "Poborca Dziesięciny",
+        "Desc": "Inne wampiry płacą ci daninę starannie wybranymi ofiarami. (In Memoriam)",
+        "Notes": "3 kropki Domeny lub Statusu (Zaplecze), Przeciwnik ●● (Wada)."
+      },
       "custom": {
         "Name": "Inny (wpisz własny)",
         "Desc": "Typ Drapieżnictwa z innego podręcznika albo wymyślony przy Waszym stole. Przepisz poniżej jego zasady: Dyscyplinę, którą wzmacnia, specjalizację oraz zmianę Człowieczeństwa lub Mocy Krwi. Jego Zalety i Wady dodaj w kroku Zalety i Wady, zaznaczając „Drapieżnik/dodatkowe”.",
@@ -398,7 +438,21 @@
       "Anesthetics": "Znieczulenie",
       "BreakIn": "Włamanie",
       "SpecificScene": "(konkretna scena)",
-      "Seduction": "Uwodzenie"
+      "Seduction": "Uwodzenie",
+      "Coercion": "Przymus",
+      "Security": "Zabezpieczenia",
+      "GraveRituals": "Rytuały Pogrzebowe",
+      "Cadavers": "Zwłoki",
+      "Death": "Śmierć",
+      "Forgery": "Fałszerstwo",
+      "HuntingPack": "Sfora Łowiecka",
+      "Stakeout": "Zasadzka na obserwacji",
+      "Profiling": "Profilowanie",
+      "Shadowing": "Śledzenie",
+      "Marketing": "Marketing",
+      "AmbushesTraps": "Zasadzki lub Pułapki",
+      "TheRoad": "Droga",
+      "VampireCant": "Żargon wampirów"
     },
     "AdvType": {
       "background": "Zaplecze",

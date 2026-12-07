@@ -25,7 +25,10 @@ const PREDATOR_IDS = {
   alleycat: "LMuKaffhHN1iI2AU", bagger: "TMdpcf5EJV13bDG4", bloodleech: "BCVKeoYAt59ZkFWV",
   cleaver: "4IqaYfUhm75WTOur", consensualist: "WRykPxFBJIHET2ij", farmer: "VdOPCYrSqRjxHHNr",
   osiris: "IET1GfclEDpIhIkb", sandman: "Kihkcn3qaxJlE3tT", scenequeen: "U3aFkYaQ5jIXmLIX",
-  siren: "Bagl9LOhtzPV3a2v"
+  siren: "Bagl9LOhtzPV3a2v",
+  extortionist: "26L5Sohj2oilDck9", graverobber: "fykltgUP3stBwMTV", grimreaper: "66nVswfPoEMN7qcz",
+  montero: "ekzPUwZdqOGPT82V", pursuer: "sWFBwSJn8eQzNAsx", trapdoor: "bAabRIsbPefXcoJN",
+  roadsidekiller: "OCZDU6nBOSohPC2h", tithecollector: "zg6rdognxErVQoJh"
 };
 /** English clan names, used to find clans that have no fixed id (e.g. from other packs). */
 const CLAN_NAMES_EN = {

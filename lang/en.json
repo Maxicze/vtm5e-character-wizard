@@ -374,6 +374,46 @@
         "Desc": "You feed by seducing your victims.",
         "Notes": "Looks: Beautiful ●● (Merit), Enemy ● (Flaw: a spurned lover)."
       },
+      "extortionist": {
+        "Name": "Extortionist",
+        "Desc": "You make victims bleed for you in exchange for \"protection\" or other services. (Cults of the Blood Gods)",
+        "Notes": "Three dots split between Contacts and Resources (Backgrounds), Enemy ●● (Flaw: the police or a victim who escaped)."
+      },
+      "graverobber": {
+        "Name": "Graverobber",
+        "Desc": "You feed on fresh corpses and on mourners in cemeteries and hospitals. (Cults of the Blood Gods)",
+        "Notes": "Iron Gullet ●●● (Merit), Haven ● (Background), Obvious Predator ●● (Herd Flaw)."
+      },
+      "grimreaper": {
+        "Name": "Grim Reaper",
+        "Desc": "You feed only on those about to die: hospices, care homes, shelters. (Players Guide)",
+        "Notes": "Allies or Influence ● in the medical community (Background), Prey Exclusion: healthy mortals ● (Feeding Flaw)."
+      },
+      "montero": {
+        "Name": "Montero",
+        "Desc": "Your retainers drive victims to you for the kill, like beaters on a hunt. (Players Guide)",
+        "Notes": "Retainers ●● (Background)."
+      },
+      "pursuer": {
+        "Name": "Pursuer",
+        "Desc": "You study a victim nobody will miss, then stalk them through the night. (Players Guide)",
+        "Notes": "Bloodhound ● (Merit), Contacts ● among your hunting ground's regulars (Background)."
+      },
+      "trapdoor": {
+        "Name": "Trapdoor",
+        "Desc": "You build a nest and lure your prey into it. (Players Guide)",
+        "Notes": "Haven ● (Background), plus Retainers ●, Herd ● or a second Haven dot; Haven Flaw: Creepy ● or Haunted ●."
+      },
+      "roadsidekiller": {
+        "Name": "Roadside Killer",
+        "Desc": "Always on the move, you feed on drifters and travellers nobody will miss. (Live from the Succubus Club)",
+        "Notes": "Herd ●● of migrating vessels (Background), Prey Exclusion: locals (Flaw)."
+      },
+      "tithecollector": {
+        "Name": "Tithe Collector",
+        "Desc": "Other vampires pay you tribute in hand-picked vessels. (In Memoriam)",
+        "Notes": "Three dots of Domain or Status (Backgrounds), Adversary ●● (Flaw)."
+      },
       "custom": {
         "Name": "Other (enter your own)",
         "Desc": "A Predator Type from another book or one your table made up. Copy its rules below: the Discipline it improves, its specialty, and any Humanity or Blood Potency change. Add its Advantages and Flaws in the Advantages step, ticking \"Predator/extra\".",
@@ -398,7 +438,21 @@
       "Anesthetics": "Anesthetics",
       "BreakIn": "Break-in",
       "SpecificScene": "(your scene)",
-      "Seduction": "Seduction"
+      "Seduction": "Seduction",
+      "Coercion": "Coercion",
+      "Security": "Security",
+      "GraveRituals": "Grave Rituals",
+      "Cadavers": "Cadavers",
+      "Death": "Death",
+      "Forgery": "Forgery",
+      "HuntingPack": "Hunting Pack",
+      "Stakeout": "Stakeout",
+      "Profiling": "Profiling",
+      "Shadowing": "Shadowing",
+      "Marketing": "Marketing",
+      "AmbushesTraps": "Ambushes or Traps",
+      "TheRoad": "The road",
+      "VampireCant": "Vampire cant"
     },
     "AdvType": {
       "background": "Background",

@@ -128,6 +128,50 @@ export const PREDATOR_TYPES = {
     disciplines: ["fortitude", "presence"],
     specialties: [["persuasion", "Seduction"], ["subterfuge", "Seduction"]],
     humanity: 0, bloodPotency: 0
+  },
+  // Cults of the Blood Gods (p. 150)
+  extortionist: {
+    disciplines: ["dominate", "potence"],
+    specialties: [["intimidation", "Coercion"], ["larceny", "Security"]],
+    humanity: 0, bloodPotency: 0
+  },
+  graverobber: {
+    disciplines: ["fortitude", "oblivion"],
+    specialties: [["occult", "GraveRituals"], ["medicine", "Cadavers"]],
+    humanity: 0, bloodPotency: 0
+  },
+  // Players Guide (p. 108-109)
+  grimreaper: {
+    disciplines: ["auspex", "oblivion"],
+    specialties: [["awareness", "Death"], ["larceny", "Forgery"]],
+    humanity: 1, bloodPotency: 0
+  },
+  montero: {
+    disciplines: ["dominate", "obfuscate"],
+    specialties: [["leadership", "HuntingPack"], ["stealth", "Stakeout"]],
+    humanity: -1, bloodPotency: 0
+  },
+  pursuer: {
+    disciplines: ["animalism", "auspex"],
+    specialties: [["investigation", "Profiling"], ["stealth", "Shadowing"]],
+    humanity: -1, bloodPotency: 0
+  },
+  trapdoor: {
+    disciplines: ["protean", "obfuscate"],
+    specialties: [["persuasion", "Marketing"], ["stealth", "AmbushesTraps"]],
+    humanity: 0, bloodPotency: 0
+  },
+  // Live from the Succubus Club (p. 26)
+  roadsidekiller: {
+    disciplines: ["fortitude", "protean"],
+    specialties: [["survival", "TheRoad"], ["investigation", "VampireCant"]],
+    humanity: 0, bloodPotency: 0
+  },
+  // In Memoriam (p. 17)
+  tithecollector: {
+    disciplines: ["dominate", "presence"],
+    specialties: [["intimidation", "Kindred"], ["leadership", "Kindred"]],
+    humanity: 0, bloodPotency: 0
   }
 };
 
