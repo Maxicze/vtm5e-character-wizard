@@ -43,7 +43,6 @@
       "BloodPotency": "Blood Potency",
       "Health": "Health",
       "Willpower": "Willpower",
-      "ThinBloodPredator": "Thin-bloods usually don't pick a Predator Type (corebook p. 149): you may skip this step. If the Storyteller allows one, it gives no Discipline dot.",
       "AdvantageDots": "Merits & Backgrounds",
       "FlawDots": "Flaws",
       "ThinBloodAdvantages": "Thin-bloods also take 1–3 Thin-blood Merits and the same number of Thin-blood Flaws. Add them as extra rows and tick \"Predator/extra\" so they don't count against the 7 / 2 dots.",
@@ -87,7 +86,11 @@
       "AffinityHint": "You get one dot and can raise it with experience like an out-of-clan Discipline.",
       "LevelN": "level {n}",
       "AmalgamShop": "The shop shows Amalgam powers as unavailable when the other Discipline lacks dots.",
-      "ShopFailed": "Couldn't open the shop: {error}"
+      "ShopFailed": "Couldn't open the shop: {error}",
+      "BaneChoice": "Clan Bane",
+      "BaneRegular": "Regular (corebook)",
+      "BaneVariant": "Alternative: {name}",
+      "BaneVariantHint": "Alternative Banes come from the Players Guide (pp. 56–59). The chosen one replaces the regular Bane on the sheet; Bane Severity works the same."
     },
     "Step": {
       "intro": {

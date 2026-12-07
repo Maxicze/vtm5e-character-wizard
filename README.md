@@ -13,7 +13,7 @@ Languages: English, Polski (it follows the Foundry client language).
 3. Attributes: one at 4, three at 3, four at 2, one at 1 (counted as you go)
 4. Skills: Jack of all trades, Balanced or Specialist
 5. Specialties: one for each of Academics, Craft, Performance and Science that has dots, plus one free
-6. Predator Type: the 10 core-book types, or **Other** to enter one from another book (or your own). Adds a Discipline dot and a specialty, and applies the Humanity and Blood Potency changes. Optional for thin-bloods.
+6. Predator Type: the 10 core-book types, or **Other** to enter one from another book (or your own). Adds a Discipline dot and a specialty, and applies the Humanity and Blood Potency changes. Thin-bloods skip this step: they have no Predator Type.
 7. Thin-blood Merits & Flaws (thin-bloods only): 1–3 Thin-blood Merits and as many Thin-blood Flaws, no dots. Thin-blood Alchemist gives Alchemy ● and a formula; Discipline Affinity gives ● in a chosen Discipline.
 8. Flaws: 2 dots (more for Ancillae)
 9. Advantages: 7 dots of Merits and Backgrounds (more for Ancillae). Predator extras don't count toward these. Thin-bloods can't take Bonds, Mawla, Retainers or Status.

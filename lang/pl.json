@@ -43,7 +43,6 @@
       "BloodPotency": "Moc Krwi",
       "Health": "Zdrowie",
       "Willpower": "Siła Woli",
-      "ThinBloodPredator": "Wampiry Słabej Krwi zwykle nie wybierają Typu Drapieżnictwa (podręcznik s. 149) – możesz pominąć ten krok. Jeśli Narrator pozwoli, typ działa bez kropki Dyscypliny.",
       "AdvantageDots": "Zalety i Zaplecze",
       "FlawDots": "Wady",
       "ThinBloodAdvantages": "Wampiry Słabej Krwi biorą też 1–3 Zalety Słabej Krwi i tyle samo Wad Słabej Krwi. Dodaj je jako osobne wiersze i zaznacz „Drapieżnik/dodatkowe”, by nie liczyły się do puli 7 / 2.",
@@ -87,7 +86,11 @@
       "AffinityHint": "Dostajesz 1 kropkę i możesz ją rozwijać za doświadczenie jak Dyscyplinę spoza klanu.",
       "LevelN": "poziom {n}",
       "AmalgamShop": "Moce łączone sklep pokaże jako niedostępne, gdy brakuje kropek w drugiej Dyscyplinie.",
-      "ShopFailed": "Nie udało się otworzyć sklepu: {error}"
+      "ShopFailed": "Nie udało się otworzyć sklepu: {error}",
+      "BaneChoice": "Klątwa klanu",
+      "BaneRegular": "Zwykła (podręcznik główny)",
+      "BaneVariant": "Alternatywna: {name}",
+      "BaneVariantHint": "Alternatywne Klątwy pochodzą z Players Guide (s. 56–59). Wybrana trafi na kartę w miejsce zwykłej Klątwy; Siła Klątwy działa tak samo."
     },
     "Step": {
       "intro": {

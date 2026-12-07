@@ -120,14 +120,21 @@ class CompendiumSource {
    */
   features() {
     return this.#byType("feature")
-      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype) && !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && !isThinBloodEntry(e))
+      .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype) && !NON_ADVANTAGE_PACKS.test(e.pack ?? "")
+        && !isThinBloodEntry(e) && !baneVariantClan(e))
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 
   /** Thin-blood Merits and Flaws (no dots, their own group). */
   thinBlood() {
-    return this.#byType("feature").filter((e) => !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && isThinBloodEntry(e))
+    return this.#byType("feature").filter((e) => !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && isThinBloodEntry(e) && !baneVariantClan(e))
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+  }
+
+  /** The clan's alternative Bane (Players Guide "Clan Bane Variants"), or null when the compendium has none. */
+  baneVariant(clanKey) {
+    if (!clanKey) return null;
+    return this.#byType("feature").find((e) => baneVariantClan(e) === clanKey) ?? null;
   }
 
   /** Find an advantage by the name the player typed (dots, case and Polish accents are ignored). */
@@ -163,6 +170,22 @@ export const compendium = new CompendiumSource();
 /** Is this compendium advantage a Flaw? Some packs file Flaws under "background" with a "Flaw:"/"Wada:" name. */
 export function isFlawEntry(entry) {
   return entry.system?.featuretype === "flaw" || /^(wada|flaw)\b/i.test(entry.name.trim());
+}
+
+/** Clan key of an alternative Bane (flag baneVariant.clan, e.g. "Banu Haqim" -> "banuhaqim"), or "" for anything else. */
+export function baneVariantClan(entry) {
+  return norm(entry?.flags?.[BILINGUAL_MODULE]?.baneVariant?.clan ?? "");
+}
+
+/**
+ * The rules text of an alternative Bane: its description without the "Alternative Bane of clan X" line,
+ * the <details> introduction and the source footer that follow it.
+ */
+export function baneVariantText(entry) {
+  let html = entry?.system?.description ?? "";
+  const cut = html.search(/<details[\s>]|<hr[^>]*vtm-zrodlo/i);
+  if (cut >= 0) html = html.slice(0, cut);
+  return html.replace(/^\s*<p>\s*<em>[^<]*<\/em>\s*<\/p>/i, "").trim();
 }
 
 /** Thin-blood Merit / Flaw: tagged with its group by maxicze-vtm5e-zasoby, or named so. */

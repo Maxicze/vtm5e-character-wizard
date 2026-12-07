@@ -3,7 +3,7 @@ import {
   SPECIALTY_REQUIRED_SKILLS, DISCIPLINE_KEYS, CLANS, AGE_TIERS, THINBLOOD_GENERATIONS,
   PREDATOR_TYPES, BASE_HUMANITY, ADVANTAGE_DOTS, FLAW_DOTS, DISCIPLINE_SPREAD, THINBLOOD_MERITS, THINBLOOD_FLAWS
 } from "./data.js";
-import { compendium, isFlawEntry, thinBloodRole, BILINGUAL_MODULE } from "./compendium.js";
+import { compendium, isFlawEntry, thinBloodRole, baneVariantText, BILINGUAL_MODULE } from "./compendium.js";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -145,7 +145,7 @@ export class CharacterWizard extends ApplicationV2 {
       maxStep: 0,
       name: actor.name ?? "",
       concept: "", ambition: "", desire: "", sire: "",
-      clan: "", age: "neonate", generation: "13",
+      clan: "", bane: "regular", age: "neonate", generation: "13",
       attributes: Object.fromEntries(ATTRIBUTE_KEYS.map((k) => [k, 1])),
       skillSpread: "balanced",
       skills: Object.fromEntries(SKILL_KEYS.map((k) => [k, 0])),
@@ -171,9 +171,9 @@ export class CharacterWizard extends ApplicationV2 {
     return this.choices.clan === "thinblood";
   }
 
-  /** Steps for this character: the thin-blood step only for thin-bloods. */
+  /** Steps for this character: thin-bloods get their own step and have no Predator Type. */
   get steps() {
-    return ALL_STEPS.filter((s) => s !== "thinblood" || this.isThin);
+    return ALL_STEPS.filter((s) => (s === "thinblood" ? this.isThin : s === "predator" ? !this.isThin : true));
   }
 
   get stepId() {
@@ -233,7 +233,7 @@ export class CharacterWizard extends ApplicationV2 {
       ? `<ul class="vtmwiz-errors">${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`
       : (id === "intro" || id === "summary" ? "" : `<p class="vtmwiz-ok"><i class="fas fa-check"></i> ${L("UI.StepOk")}</p>`);
 
-    const skippable = SKIPPABLE.has(id) || (id === "predator" && this.isThin);
+    const skippable = SKIPPABLE.has(id);
     return `
       <header class="vtmwiz-top">
         <div class="vtmwiz-title"><i class="fas fa-hat-wizard"></i>
@@ -262,7 +262,6 @@ export class CharacterWizard extends ApplicationV2 {
     if (id === "flaws") return F("Step.flaws.Help", { n: this.#flawBudget() });
     if (id === "advantages") return F("Step.advantages.Help", { n: this.#advBudget() }) + (this.isThin ? `<p>${L("UI.ThinBanned")}</p>` : "");
     if (id === "disciplines" && this.isThin) return L("Step.disciplines.HelpThin");
-    if (id === "predator" && this.isThin) return `${L("Step.predator.Help")}<p><strong>${L("UI.ThinBloodPredator")}</strong></p>`;
     return L(`Step.${id}.Help`);
   }
 
@@ -322,7 +321,7 @@ export class CharacterWizard extends ApplicationV2 {
       ${clan ? `
         <div class="vtmwiz-card">
           <p><strong>${L("UI.ClanDisciplines")}:</strong> ${esc(discText(clan))}</p>
-          <p><strong>${L("UI.Bane")}:</strong> ${L(`ClanBane.${clan}`)}</p>
+          ${this.#baneHTML(clan)}
           <p><strong>${L("UI.Compulsion")}:</strong> ${L(`ClanCompulsion.${clan}`)}</p>
           ${this.#clanDescription(clan)}
         </div>` : ""}
@@ -478,6 +477,7 @@ export class CharacterWizard extends ApplicationV2 {
   /** Rules of the chosen Predator Type in one shape for both book and custom types. */
   #predatorRules() {
     const s = this.choices;
+    if (this.isThin) return null;
     if (s.predator === CUSTOM_PREDATOR) {
       const c = s.predatorCustom;
       return { humanity: c.humanity, bloodPotency: c.bloodPotency, specSkill: c.skill, notes: c.notes };
@@ -712,6 +712,7 @@ export class CharacterWizard extends ApplicationV2 {
         <tr><th>${L("Field.concept")}</th><td>${txt(s.concept)}</td></tr>
         <tr><th>${L("Field.ambition")} / ${L("Field.desire")}</th><td>${txt(s.ambition)} / ${txt(s.desire)}</td></tr>
         <tr><th>${L("Field.clan")}</th><td>${s.clan ? esc(clanLabel(s.clan)) : "—"}</td></tr>
+        ${this.baneVariant ? `<tr><th>${L("UI.Bane")}</th><td>${esc(this.baneVariant.name)}</td></tr>` : ""}
         <tr><th>${L("Field.age")}</th><td>${esc(L(`Age.${this.age}`))}</td></tr>
         <tr><th>${L("Field.generation")}</th><td>${esc(s.generation)}</td></tr>
         <tr><th>${L("UI.BloodPotency")}</th><td>${r.bloodPotency}</td></tr>
@@ -720,7 +721,7 @@ export class CharacterWizard extends ApplicationV2 {
         <tr><th>${L("Step.attributes.Title")}</th><td>${list(s.attributes, attrLabel)}</td></tr>
         <tr><th>${L("Step.skills.Title")}</th><td>${list(s.skills, skillLabel)}</td></tr>
         <tr><th>${L("Step.specialties.Title")}</th><td>${specs}</td></tr>
-        <tr><th>${L("Field.predator")}</th><td>${s.predator ? esc(this.#predatorName()) : "—"}</td></tr>
+        ${this.isThin ? "" : `<tr><th>${L("Field.predator")}</th><td>${s.predator ? esc(this.#predatorName()) : "—"}</td></tr>`}
         ${this.isThin ? `<tr><th>${L("Step.thinblood.Title")}</th><td>${thin.length ? thin.join(", ") : "—"}</td></tr>` : ""}
         <tr><th>${L("Step.flaws.Title")}</th><td>${flaws.length ? flaws.join(", ") : later}</td></tr>
         <tr><th>${L("Step.advantages.Title")}</th><td>${merits.length ? merits.join(", ") : later}</td></tr>
@@ -873,6 +874,26 @@ export class CharacterWizard extends ApplicationV2 {
     return p.disciplines.filter((d) => !p.restrict?.[d] || p.restrict[d].includes(this.choices.clan));
   }
 
+  /** The chosen alternative Bane's compendium entry, or null (regular Bane, or none for this clan). */
+  get baneVariant() {
+    return this.choices.bane === "variant" ? compendium.baneVariant(this.choices.clan) : null;
+  }
+
+  /** Clan Bane line; with a variant in the compendium, a regular / alternative switch and the chosen text. */
+  #baneHTML(clan) {
+    const variant = compendium.ready ? compendium.baneVariant(clan) : null;
+    const regular = `<p><strong>${L("UI.Bane")}:</strong> ${L(`ClanBane.${clan}`)}</p>`;
+    if (!variant) return regular;
+    const useVariant = this.choices.bane === "variant";
+    return `<h4>${L("UI.BaneChoice")}</h4>
+      ${chips("bane", ["regular", "variant"], useVariant ? "variant" : "regular",
+        (k) => esc(k === "variant" ? F("UI.BaneVariant", { name: variant.name }) : L("UI.BaneRegular")))}
+      ${useVariant
+        ? `<p><strong>${L("UI.Bane")}: ${esc(variant.name)}</strong></p><div class="vtmwiz-desc-text">${baneVariantText(variant)}</div>`
+        : regular}
+      <p class="vtmwiz-note">${L("UI.BaneVariantHint")}</p>`;
+  }
+
   #clanDescription(clan) {
     const entry = compendium.clan(clan);
     if (!entry) return "";
@@ -930,7 +951,7 @@ export class CharacterWizard extends ApplicationV2 {
         break;
       case "predator":
         // Thin-bloods don't pick a Predator Type (corebook p. 149); one the Storyteller allows is checked the same way.
-        if (!s.predator) { if (!this.isThin) e.push(L("Err.predator")); break; }
+        if (!s.predator) { e.push(L("Err.predator")); break; }
         if (s.predator === CUSTOM_PREDATOR && !s.predatorCustom.name.trim()) e.push(L("Err.customPredatorName"));
         if (!this.isThin && !s.predatorDisc) e.push(L("Err.predatorDisc"));
         if (s.predator === CUSTOM_PREDATOR && !s.predatorCustom.skill) e.push(L("Err.customPredatorSkill"));
@@ -1062,8 +1083,13 @@ export class CharacterWizard extends ApplicationV2 {
     const before = foundry.utils.getProperty(s, name);
     foundry.utils.setProperty(s, name, value);
     if (name === "clan" && before !== value) {
-      s.discDots = {}; s.predatorDisc = ""; s.powers = []; s.affinity = "";
-      if (value === "thinblood") { s.age = "childe"; s.generation = THINBLOOD_GENERATIONS[0]; }
+      s.discDots = {}; s.predatorDisc = ""; s.powers = []; s.affinity = ""; s.bane = "regular";
+      if (value === "thinblood") {
+        s.age = "childe"; s.generation = THINBLOOD_GENERATIONS[0];
+        // Thin-bloods have no Predator Type: drop it and the extras it brought.
+        s.predator = ""; s.predatorSpec = 0; s.predatorSpecName = "";
+        s.advantages = s.advantages.filter((a) => !a.predator);
+      }
       else {
         if (before === "thinblood") s.age = "neonate";
         s.generation = AGE_TIERS[s.age].generations[0];
@@ -1261,10 +1287,17 @@ export class CharacterWizard extends ApplicationV2 {
       const fromPack = (uuid, changes) => (uuid ? compendium.itemData(uuid, changes) : null);
       const items = [];
       if (s.clan) {
-        items.push(await fromPack(compendium.clan(s.clan)?.uuid)
-          ?? { name: clanLabel(s.clan), type: "clan", system: { bane: `<p>${L(`ClanBane.${s.clan}`)}</p>` } });
+        const clanItem = await fromPack(compendium.clan(s.clan)?.uuid)
+          ?? { name: clanLabel(s.clan), type: "clan", system: { bane: `<p>${L(`ClanBane.${s.clan}`)}</p>` } };
+        // Alternative Bane: it replaces the clan's Bane text, where the wod5e sheet shows the Bane.
+        const variant = this.baneVariant;
+        if (variant) {
+          foundry.utils.setProperty(clanItem, "system.bane", `<h3>${esc(variant.name)}</h3>${baneVariantText(variant)}`);
+          foundry.utils.setProperty(clanItem, `flags.${MODULE_ID}.baneVariant`, variant.uuid);
+        }
+        items.push(clanItem);
       }
-      if (s.predator) {
+      if (s.predator && !this.isThin) {
         if (s.predator === CUSTOM_PREDATOR) {
           const notes = s.predatorCustom.notes.trim();
           items.push({ name: this.#predatorName(), type: "predatorType", system: { description: notes ? `<p>${esc(notes)}</p>` : "" } });
