@@ -3,7 +3,7 @@ import {
   SPECIALTY_REQUIRED_SKILLS, DISCIPLINE_KEYS, CLANS, AGE_TIERS, THINBLOOD_GENERATIONS,
   PREDATOR_TYPES, BASE_HUMANITY, ADVANTAGE_DOTS, FLAW_DOTS, DISCIPLINE_SPREAD, THINBLOOD_MERITS, THINBLOOD_FLAWS
 } from "./data.js";
-import { compendium, isFlawEntry, thinBloodRole, baneVariantText, BILINGUAL_MODULE } from "./compendium.js";
+import { compendium, isFlawEntry, thinBloodRole, baneVariantText, baneVariantName, BILINGUAL_MODULE } from "./compendium.js";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -712,7 +712,7 @@ export class CharacterWizard extends ApplicationV2 {
         <tr><th>${L("Field.concept")}</th><td>${txt(s.concept)}</td></tr>
         <tr><th>${L("Field.ambition")} / ${L("Field.desire")}</th><td>${txt(s.ambition)} / ${txt(s.desire)}</td></tr>
         <tr><th>${L("Field.clan")}</th><td>${s.clan ? esc(clanLabel(s.clan)) : "—"}</td></tr>
-        ${this.baneVariant ? `<tr><th>${L("UI.Bane")}</th><td>${esc(this.baneVariant.name)}</td></tr>` : ""}
+        ${this.baneVariant ? `<tr><th>${L("UI.Bane")}</th><td>${esc(baneVariantName(this.baneVariant))}</td></tr>` : ""}
         <tr><th>${L("Field.age")}</th><td>${esc(L(`Age.${this.age}`))}</td></tr>
         <tr><th>${L("Field.generation")}</th><td>${esc(s.generation)}</td></tr>
         <tr><th>${L("UI.BloodPotency")}</th><td>${r.bloodPotency}</td></tr>
@@ -887,9 +887,9 @@ export class CharacterWizard extends ApplicationV2 {
     const useVariant = this.choices.bane === "variant";
     return `<h4>${L("UI.BaneChoice")}</h4>
       ${chips("bane", ["regular", "variant"], useVariant ? "variant" : "regular",
-        (k) => esc(k === "variant" ? F("UI.BaneVariant", { name: variant.name }) : L("UI.BaneRegular")))}
+        (k) => esc(k === "variant" ? F("UI.BaneVariant", { name: baneVariantName(variant) }) : L("UI.BaneRegular")))}
       ${useVariant
-        ? `<p><strong>${L("UI.Bane")}: ${esc(variant.name)}</strong></p><div class="vtmwiz-desc-text">${baneVariantText(variant)}</div>`
+        ? `<p><strong>${L("UI.Bane")}: ${esc(baneVariantName(variant))}</strong></p><div class="vtmwiz-desc-text">${baneVariantText(variant)}</div>`
         : regular}
       <p class="vtmwiz-note">${L("UI.BaneVariantHint")}</p>`;
   }

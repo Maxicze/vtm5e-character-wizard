@@ -121,13 +121,13 @@ class CompendiumSource {
   features() {
     return this.#byType("feature")
       .filter((e) => ["merit", "background", "flaw"].includes(e.system?.featuretype) && !NON_ADVANTAGE_PACKS.test(e.pack ?? "")
-        && !isThinBloodEntry(e) && !baneVariantClan(e))
+        && !isThinBloodEntry(e) && !isBaneEntry(e))
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 
   /** Thin-blood Merits and Flaws (no dots, their own group). */
   thinBlood() {
-    return this.#byType("feature").filter((e) => !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && isThinBloodEntry(e) && !baneVariantClan(e))
+    return this.#byType("feature").filter((e) => !NON_ADVANTAGE_PACKS.test(e.pack ?? "") && isThinBloodEntry(e) && !isBaneEntry(e))
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 
@@ -170,6 +170,21 @@ export const compendium = new CompendiumSource();
 /** Is this compendium advantage a Flaw? Some packs file Flaws under "background" with a "Flaw:"/"Wada:" name. */
 export function isFlawEntry(entry) {
   return entry.system?.featuretype === "flaw" || /^(wada|flaw)\b/i.test(entry.name.trim());
+}
+
+/**
+ * A clan's regular Bane (flag clanBane, featuretype "flaw") or alternative Bane (flag baneVariant):
+ * part of the Clan, never offered as a Flaw.
+ */
+export function isBaneEntry(entry) {
+  const f = entry?.flags?.[BILINGUAL_MODULE];
+  return !!(f?.clanBane || f?.baneVariant);
+}
+
+/** "Alternatywna Klątwa: Hierarchia (Alternative Bane: Hierarchy)" -> "Hierarchia (Alternative Bane: Hierarchy)". */
+export function baneVariantName(entry) {
+  const name = String(entry?.name ?? "");
+  return name.replace(/^(alternatywna\s+klątwa|alternative\s+bane)\s*:\s*/i, "") || name;
 }
 
 /** Clan key of an alternative Bane (flag baneVariant.clan, e.g. "Banu Haqim" -> "banuhaqim"), or "" for anything else. */
